@@ -1,0 +1,90 @@
+<app-header-auth></app-header-auth>
+<ion-content [fullscreen]="true" class="ion-padding">
+   <div class="ion-hide-lg-down">
+      <ion-row class="ion-justify-content-center">
+        <ion-col size="6">
+          <ion-card>
+            <ion-card-header>
+              <ion-title>Cadastro</ion-title>
+            </ion-card-header>
+            <ion-card-content>
+              <form [formGroup]="form">
+                <ion-row>
+                  <ion-col size="6">
+                    <ion-list>
+                      <ion-item>
+                        <ion-input labelPlacement="floating" type="text" formControlName="name">
+                          <div slot="label">Nome <ion-text color="danger">(Required)</ion-text></div>
+                        </ion-input>
+                      </ion-item>
+                    </ion-list>
+                  </ion-col>
+                  <ion-col size="6">
+                    <ion-list>
+                      <ion-item>
+                        <ion-input labelPlacement="floating" type="text" formControlName="lastname">
+                          <div slot="label">SobreNome <ion-text color="danger">(Required)</ion-text></div>
+                        </ion-input>
+                      </ion-item>
+                    </ion-list>
+                  </ion-col>
+                  <ion-col size="12">
+                    <ion-list>
+                      <ion-item>
+                        <ion-input labelPlacement="floating" type="email" formControlName="email">
+                          <div slot="label">Email <ion-text color="danger">(Required)</ion-text></div>
+                        </ion-input>
+                      </ion-item>
+                    </ion-list>
+                  </ion-col>
+                  <ion-col size="12">
+                    <ion-list>
+                      <ion-item>
+                        <ion-input labelPlacement="floating" type="text" formControlName="phone">
+                          <div slot="label">Telefone</div>
+                        </ion-input>
+                      </ion-item>
+                    </ion-list>
+                  </ion-col>
+                  <ion-col size="6">
+                    <ion-list>
+                      <ion-item>
+                        <ion-input labelPlacement="floating" [type]="passShow ? 'text' : 'password'" formControlName="password">
+                          <ion-button class="icon-input-right" (click)="passShow = !passShow" fill="clear" slot="end" [attr.aria-label]="passShow ? 'Ocultar senha' : 'Mostrar senha'" [title]="passShow ? 'Ocultar senha' : 'Mostrar senha'">
+                            <ion-icon [name]="passShow ? 'eye' : 'eye-off' "></ion-icon>
+                          </ion-button>
+                          <div slot="label">Senha <ion-text color="danger">(Required)</ion-text></div>
+                        </ion-input>
+                      </ion-item>
+                    </ion-list>
+                  </ion-col>
+                  <ion-col size="6">
+                    <ion-list>
+                      <ion-item>
+                        <ion-input (ionBlur)="onRepeatPasswordBlur($event)"labelPlacement="floating" [type]="repeatPassShow ? 'text' : 'password'" formControlName="repeatPassword">
+                          <ion-button class="icon-input-right" (click)="repeatPassShow = !repeatPassShow" fill="clear" slot="end" [attr.aria-label]="passShow ? 'Ocultar senha' : 'Mostrar senha'" [title]="passShow ? 'Ocultar senha' : 'Mostrar senha'">
+                            <ion-icon [name]="repeatPassShow ? 'eye' : 'eye-off' "></ion-icon>
+                          </ion-button>
+                          <div slot="label">Senha <ion-text color="danger">(Required)</ion-text></div>
+                        </ion-input>
+                      </ion-item>
+                    </ion-list>
+                  </ion-col>
+                </ion-row>
+              </form>
+              <ion-row>
+                <ion-col size="12">
+                  <ion-button expand="full" shape="round" color="light" [disabled]="!form.valid || passError == true" (click)="signup()">Cadastro</ion-button>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col size="12" class="ion-text-center">
+                  <ion-text >Se você já está cadastrado, clique aqui</ion-text>
+                </ion-col>
+              </ion-row>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </div>
+</ion-content>

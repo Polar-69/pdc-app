@@ -15,11 +15,11 @@ export class HeaderComponent  implements OnInit {
 
   ngOnInit() {}
 
-  goToLogin(){
-    this.router.navigateByUrl('login');
+  goToSingup(){
+    this.router.navigateByUrl('singup');
   }
 
-  goToSignUp(){
-    this.router.navigateByUrl('singup');
+  goToLogin(){
+    this.router.navigateByUrl('login');
   }
 }
