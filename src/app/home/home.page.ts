@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { HeaderComponent } from '../component/header/header.component';
 import { IonicModule } from '@ionic/angular';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -10,5 +11,8 @@ import { IonicModule } from '@ionic/angular';
   imports:  [HeaderComponent, IonicModule],
 })
 export class HomePage {
-  constructor() {}
+  constructor(
+    private router: Router
+  ) {}
+
 }
