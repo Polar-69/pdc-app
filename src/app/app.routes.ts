@@ -9,5 +9,13 @@ export const routes: Routes = [
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',
+  },  {
+    path: 'singup',
+    loadComponent: () => import('./page/singup/singup.page').then( m => m.SingupPage)
   },
+  {
+    path: 'login',
+    loadComponent: () => import('./page/login/login.page').then( m => m.LoginPage)
+  },
+
 ];

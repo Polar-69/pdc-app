@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 @Component({
   selector: 'app-header',
@@ -8,8 +9,15 @@ import { IonicModule } from '@ionic/angular';
 })
 export class HeaderComponent  implements OnInit {
 
-  constructor() { }
+  constructor(
+    private router: Router
+  ) { }
 
   ngOnInit() {}
+
+  singup(){
+    this.router.navigateByUrl('singup');
+  }
+
 
 }

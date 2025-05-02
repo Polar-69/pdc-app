@@ -1,0 +1,25 @@
+ion-content {
+  --background: url('../../../assets/wall-home.jpg') no-repeat center center / cover fixed; /* Aplica a imagem de fundo fixa */
+  display: flex; /* Habilita o Flexbox para centralizar o conteúdo */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Centraliza verticalmente */
+  min-height: 100%; /* Garante que o ion-content ocupe toda a altura da tela */
+}
+
+ion-card{
+ background: linear-gradient(to right, #C70303,#660000);
+ color: #fff;
+ border-radius: 25px;
+  ion-card-header{
+    color: #fff;
+    text-align: center;
+    ion-title{
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+  }
+}
+
+ion-icon{
+  color: #660000;
+}
