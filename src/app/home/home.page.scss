@@ -1,22 +1,17 @@
 ion-content {
-  background-image: url('../../assets/wall-home.jpg') !important; /* Ruta de la imagen */
-  background-size: cover; /* La imagen cubre todo el área del div */
-  background-position: center; /* Centra la imagen */
-  background-attachment: fixed; /* Evita que la imagen se desplace */
+  background-image: url('../../assets/wall-home.jpg') !important;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   z-index:  -1;
 }
-
-.wall {
-  width: 100%; /* Ocupa todo el ancho de la pantalla */
-  height: 100vh; /* Ocupa todo el alto de la pantalla */
+ion-row {
+  padding-top: 3rem;
 }
-
 .card-main {
-   top: 15%;
-    background: #FFF;
+    
     background: rgb(255, 255, 255, 0.2);
     margin-top: 0;
-    min-height: 80%;
     min-width: 80%;
 }
 
@@ -31,4 +26,8 @@ ion-card-title {
 .ofer {
     color: #FFF;
     width: 1000px;
+}
+.card-oferta {
+  height: 20rem;
+  margin-bottom: 3rem;
 }
