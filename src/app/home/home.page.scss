@@ -1,14 +1,14 @@
 ion-content {
-  background-image: url('../../assets/wall-home.jpg') !important; /* Ruta de la imagen */
-  background-size: cover; /* La imagen cubre todo el área del div */
-  background-position: center; /* Centra la imagen */
-  background-attachment: fixed; /* Evita que la imagen se desplace */
+  background-image: url('../../assets/wall-home.jpg') !important;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   z-index:  -1;
 }
 
 .wall {
-  width: 100%; /* Ocupa todo el ancho de la pantalla */
-  height: 100vh; /* Ocupa todo el alto de la pantalla */
+  width: 100%;
+  height: 100vh;
 }
 
 .card-main {
