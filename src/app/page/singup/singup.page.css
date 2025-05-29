@@ -1,6 +1,6 @@
 @charset "UTF-8";
 ion-content {
-  --background: url("../../../assets/wall-home.jpg") no-repeat center center/cover fixed;
+  --background: url("../../../assets/wall-auth.jpg") no-repeat center center/cover fixed;
   /* Aplica a imagem de fundo fixa */
   display: flex;
   /* Habilita o Flexbox para centralizar o conteúdo */

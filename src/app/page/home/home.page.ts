@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { HeaderComponent } from '../component/header/header.component';
 import { IonicModule } from '@ionic/angular';
+import { HeaderComponent } from 'src/app/component/header/header.component';
 
 
 @Component({

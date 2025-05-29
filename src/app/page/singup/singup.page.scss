@@ -1,15 +1,17 @@
 ion-content {
-  --background: url('../../../assets/wall-home.jpg') no-repeat center center / cover fixed; /* Aplica a imagem de fundo fixa */
+  --background: url('../../../assets/wall-auth.jpg') no-repeat center center / cover fixed; /* Aplica a imagem de fundo fixa */
   display: flex; /* Habilita o Flexbox para centralizar o conteúdo */
   justify-content: center; /* Centraliza horizontalmente */
   align-items: center; /* Centraliza verticalmente */
   min-height: 100%; /* Garante que o ion-content ocupe toda a altura da tela */
+  z-index: -2;
 }
 
 ion-card{
  background: linear-gradient(to right, #C70303,#660000);
  color: #fff;
- border-radius: 25px;
+ border-radius: 9.125rem;
+ width: 25rem;
   ion-card-header{
     color: #fff;
     text-align: center;

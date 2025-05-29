@@ -4,6 +4,7 @@ ion-content {
   justify-content: center; /* Centraliza horizontalmente */
   align-items: center; /* Centraliza verticalmente */
   min-height: 100%; /* Garante que o ion-content ocupe toda a altura da tela */
+  z-index: -2;
 }
 
 ion-card{
