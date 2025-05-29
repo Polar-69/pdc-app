@@ -1,12 +1,12 @@
 
 .back-menu {
   width: 100%;
-  z-index: 1;
-  height: 181px;
+  z-index: -1;
+  height: 9rem;
 }
 
 ion-img::part(image) {
-  width: 7rem;
+  width: 6.5rem;
   position: absolute; /* Posiciona la imagen relativa al primer ancestro posicionado (la fila) */
   top: 10%;
   left: 50%;
