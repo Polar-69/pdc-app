@@ -1,4 +1,4 @@
-ion-content {
+.wall {
   background-image: url('../../assets/wall-home.jpg') !important;
   background-size: cover;
   background-position: center;
@@ -9,7 +9,7 @@ ion-row {
   padding-top: 3rem;
 }
 .card-main {
-    
+
     background: rgb(255, 255, 255, 0.2);
     margin-top: 0;
     min-width: 80%;
