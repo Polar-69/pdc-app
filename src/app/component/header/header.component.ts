@@ -22,4 +22,13 @@ export class HeaderComponent  implements OnInit {
   goToLogin(){
     this.router.navigateByUrl('login');
   }
+  goToHome(){
+    this.router.navigateByUrl('home')
+  }
+  goToCardapio(){
+    this.router.navigateByUrl('cardapio');
+  }
+  goToCarrinho(){
+    this.router.navigateByUrl('carrinho');
+  }
 }
