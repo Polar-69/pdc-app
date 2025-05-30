@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonRow, IonImg, IonButton, IonCol } from "@ionic/angular/standalone";
@@ -7,19 +8,25 @@ import { IonRow, IonImg, IonButton, IonCol } from "@ionic/angular/standalone";
   templateUrl: './header-auth.component.html',
   styleUrls: ['./header-auth.component.scss'],
   standalone: true,
-  imports:[IonRow, IonButton, IonImg, IonCol]
+  imports:[IonRow, IonButton, IonImg, CommonModule]
 })
 export class HeaderAuthComponent  implements OnInit {
-
+  login: boolean = false;
   constructor(
    private router: Router
   ) { }
 
-  ngOnInit(
-
-  ) {}
+  ngOnInit() {
+    this.router.events.subscribe(() => {
+    this.login = this.router.url.includes('login');
+    });
+  }
 
   goToLogin(){
     this.router.navigateByUrl('login');
+  }
+
+  goToSignUp(){
+    this.router.navigateByUrl('singup');
   }
 }
