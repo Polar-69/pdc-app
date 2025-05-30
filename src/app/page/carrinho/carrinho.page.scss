@@ -1,0 +1,95 @@
+ion-content {
+  background-image: url('../../../assets/wall-card.jpg') !important;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  z-index:  -1;
+}
+
+.card-main {
+    background: linear-gradient(to bottom right, rgb(58, 1, 1, 0.93), rgb(212, 12, 12, 0.93));
+    backdrop-filter: blur(0.1rem);
+    margin: 0;
+    width: 70%;
+    height: 50rem;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 0 15rem 15rem 0;
+}
+ion-card-title {
+    font-size: 3.5rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif, Helvetica, sans-serif;
+    font-weight: bolder;
+    -webkit-text-stroke: 1px black;
+    z-index: 2;
+    text-align: center;
+}
+ion-col {
+
+}
+ion-col:hover {
+    cursor: pointer;
+}
+
+.carrinho__items{
+  border-bottom: 1px solid #dad8d8;
+}
+
+.carrinho__img{
+  width: 50%;
+}
+
+.carrinho__info__product{
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.carrinho__info__quantity{
+  margin-top: 15px;
+  ion-text{
+    margin-left: 15px;
+    margin-right: 15px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  ion-button{
+    --background: #740303;
+    --color: #FFFFFF;
+  }
+}
+
+.carrinho__total{
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.carrinho__desconto{
+  display: flex;
+  flex-direction: row;
+  align-items: end;
+}
+
+.carrinho__button{
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+  ion-button{
+    width: 100%;
+  }
+  ion-button.carrinho__button__custom{
+    --background: #740303;
+    color: #FFFFFF;
+  }
+}
+
+ion-input{
+  width: 10%;
+
+}
+
+
