@@ -7,7 +7,7 @@ import { IonRow, IonImg, IonButton, IonCol } from "@ionic/angular/standalone";
   templateUrl: './header-auth.component.html',
   styleUrls: ['./header-auth.component.scss'],
   standalone: true,
-  imports:[IonRow, IonButton, IonImg, IonCol]
+  imports:[IonRow, IonButton, IonImg]
 })
 export class HeaderAuthComponent  implements OnInit {
 
@@ -15,9 +15,7 @@ export class HeaderAuthComponent  implements OnInit {
    private router: Router
   ) { }
 
-  ngOnInit(
-
-  ) {}
+  ngOnInit() {}
 
   goToLogin(){
     this.router.navigateByUrl('login');

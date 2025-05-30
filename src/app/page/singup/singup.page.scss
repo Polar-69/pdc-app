@@ -8,10 +8,12 @@ ion-content {
 }
 
 ion-card{
- background: linear-gradient(to right, #C70303,#660000);
- color: #fff;
- border-radius: 9.125rem;
- width: 25rem;
+  background: linear-gradient(to right, #C70303,#660000);
+  color: #fff;
+  border-radius: 3.125rem;
+  width: 360px; /* Fija el ancho del card */
+  max-width: 90vw; /* Evita que se desborde en pantallas pequeñas */
+  margin: auto; /* Centra el card */
   ion-card-header{
     color: #fff;
     text-align: center;
@@ -24,6 +26,12 @@ ion-card{
 
 ion-icon{
   color: #660000;
+}
+
+.sc-ion-input-md-h{
+  --highlight-color: #ffffff;
+  --highlight-color-focused: #FFFFFF;
+  --highlight-color-hover: #FFFFFF;
 }
 
 
