@@ -4,6 +4,6 @@
   <div class="header__button">
     <ion-button color="light" (click)="goToLogin()" *ngIf="!login">Login</ion-button>
     <ion-button color="light" (click)="goToSignUp()" *ngIf="login">Cadastro</ion-button>
-    <img class="arrow" src="../../../assets/image/flecha.png">
+    <img class="arrow" src="../../../assets/image/flecha.png" (click)="goToHome()" buttongn="true">
   </div>
 </ion-row>

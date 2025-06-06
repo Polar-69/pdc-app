@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { IonRow, IonImg, IonButton, IonCol } from "@ionic/angular/standalone";
 
 @Component({
@@ -28,5 +28,8 @@ export class HeaderAuthComponent  implements OnInit {
 
   goToSignUp(){
     this.router.navigateByUrl('singup');
+  }
+  goToHome(){
+    this.router.navigateByUrl('home')
   }
 }
