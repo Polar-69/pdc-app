@@ -1,15 +1,19 @@
 ion-content {
-  --background: url('../../../assets/wall-home.jpg') no-repeat center center / cover fixed; /* Aplica a imagem de fundo fixa */
+  --background: url('../../../assets/wall-auth.jpg') no-repeat center center / cover fixed; /* Aplica a imagem de fundo fixa */
   display: flex; /* Habilita o Flexbox para centralizar o conteúdo */
   justify-content: center; /* Centraliza horizontalmente */
   align-items: center; /* Centraliza verticalmente */
   min-height: 100%; /* Garante que o ion-content ocupe toda a altura da tela */
+  z-index: -2;
 }
 
 ion-card{
- background: linear-gradient(to right, #C70303,#660000);
- color: #fff;
- border-radius: 25px;
+  background: linear-gradient(to right, #C70303,#660000);
+  color: #fff;
+  border-radius: 3.125rem;
+  width: 360px; /* Fija el ancho del card */
+  max-width: 90vw; /* Evita que se desborde en pantallas pequeñas */
+  margin: auto; /* Centra el card */
   ion-card-header{
     color: #fff;
     text-align: center;
@@ -21,8 +25,31 @@ ion-card{
 }
 
 ion-icon{
-  color: #660000;
+  color: #fff;
 }
 
+.show-password-button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff; /* Cor do ícone */
+  z-index: 10; /* Garante que o ícone fique acima do campo de entrada */
+}
+
+.sc-ion-input-md-h{
+  --highlight-color: #ffffff;
+  --highlight-color-focused: #FFFFFF;
+  --highlight-color-hover: #FFFFFF;
+}
+
+.has-focus.input-fill-outline.ion-valid.sc-ion-input-md-h, .input-fill-outline.ion-touched.ion-invalid.sc-ion-input-md-h {
+    --border-color: #ffffff;
+
+}
+
+.ion-touched.ion-invalid.sc-ion-input-md-h {
+    --highlight-color: #ffffff;
+}
 
 

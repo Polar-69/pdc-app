@@ -18,8 +18,8 @@ export class SingupPage implements OnInit {
   form: FormGroup;
   password: string = '';
   repeatPassword: string = '';
-  passShow: boolean = false;
-  repeatPassShow: boolean = false;
+  showPassword: boolean = false;
+  repeatShowPassword: boolean = false;
   passError: boolean = false;
 
   constructor(
@@ -32,14 +32,16 @@ export class SingupPage implements OnInit {
       'email': ['',Validators.required],
       'phone': ['',''],
       'password':['',Validators.required],
-      'repeatPassword':['',Validators.required],
+      'repeatPassword':[''],
     })
   }
 
   ngOnInit() {
     addIcons({eye, eyeOff })
+    console.log(this.passError);
   }
 
+  /*
   onRepeatPasswordBlur(event:any){
     this.password = this.form.get('password')?.value
     this.repeatPassword = this.form.get('repeatPassword')?.value
@@ -51,7 +53,7 @@ export class SingupPage implements OnInit {
     }
     this.passError = false;
   }
-
+*/
   signup(){
     this.toastService.presentToast('Usuário cadastrado com sucesso',"top","warning");
   }
