@@ -36,11 +36,30 @@ ion-card ion-card-header ion-title {
 }
 
 ion-icon {
-  color: #660000;
+  color: #fff;
+}
+
+.show-password-button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  /* Cor do ícone */
+  z-index: 10;
+  /* Garante que o ícone fique acima do campo de entrada */
 }
 
 .sc-ion-input-md-h {
   --highlight-color: #ffffff;
   --highlight-color-focused: #FFFFFF;
   --highlight-color-hover: #FFFFFF;
+}
+
+.has-focus.input-fill-outline.ion-valid.sc-ion-input-md-h, .input-fill-outline.ion-touched.ion-invalid.sc-ion-input-md-h {
+  --border-color: #ffffff;
+}
+
+.ion-touched.ion-invalid.sc-ion-input-md-h {
+  --highlight-color: #ffffff;
 }
