@@ -53,5 +53,7 @@ a {
     color: #000000;
 }
 a:hover {
-    color: #222121;
+    ion-text {
+        color: #222121;
+    }
 }
