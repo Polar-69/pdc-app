@@ -6,12 +6,14 @@ import { HeaderAuthComponent } from 'src/app/component/header-auth/header-auth.c
 import { addIcons } from 'ionicons';
 import { eye, eyeOff, logoIonic } from 'ionicons/icons';
 import { ToastService } from 'src/app/service/toast/toast.service';
+import { AuthService } from 'src/app/service/auth/auth.service';
 
 @Component({
   selector: 'app-singup',
   templateUrl: './singup.page.html',
   styleUrls: ['./singup.page.scss'],
   standalone: true,
+
   imports: [IonIcon, IonText, IonInput, IonItem, IonList, IonCardContent, IonButton, IonImg, IonCol, IonCardHeader, IonCard, IonRow, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, HeaderAuthComponent, ReactiveFormsModule]
 })
 export class SingupPage implements OnInit {
@@ -25,12 +27,12 @@ export class SingupPage implements OnInit {
   constructor(
     private fb: FormBuilder,
     private toastService: ToastService,
+    private authService: AuthService,
   ) {
     this.form = this.fb.group({
       'name': ['',Validators.required],
       "lastname": ['',Validators.required],
-      'email': ['',Validators.required],
-      'phone': ['',''],
+      'matricula': ['',Validators.required],
       'password':['',Validators.required],
       'repeatPassword':[''],
     })
@@ -55,6 +57,15 @@ export class SingupPage implements OnInit {
   }
 */
   signup(){
-    this.toastService.presentToast('Usuário cadastrado com sucesso',"top","warning");
-  }
+    this.authService.cadastro(this.form.value).subscribe({
+      next: (res) => {
+        this.toastService.presentToast('Cadastro realizado com sucesso!','top','success');
+        this.form.reset();
+      },
+      error: (err) => {
+        console.error(err);
+        this.toastService.presentToast('Erro ao realizar cadastro. Tente novamente.','top','danger');
+      }
+  });
+}
 }

@@ -11,10 +11,10 @@
              <form [formGroup]="form">
                <ion-row>
                  <ion-col size="12">
-                    <ion-input label="Usuário" label-placement="floating" fill="outline"></ion-input>
+                    <ion-input label="Usuário" label-placement="floating" fill="outline" formControlName="matricula"></ion-input>
                  </ion-col>
                  <ion-col size="12">
-                   <ion-input label="Password" label-placement="floating" fill="outline" type="password"></ion-input>
+                   <ion-input label="Password" label-placement="floating" fill="outline" type="password" formControlName="password"></ion-input>
                  </ion-col>
                </ion-row>
              </form>
@@ -39,16 +39,16 @@
              <form [formGroup]="form">
                <ion-row>
                  <ion-col size="12">
-                    <ion-input label="Usuário" label-placement="floating" fill="outline"></ion-input>
+                    <ion-input label="Usuário" label-placement="floating" fill="outline" formControlName="matricula"></ion-input>
                  </ion-col>
                  <ion-col size="12">
-                   <ion-input label="Password" label-placement="floating" fill="outline" type="password"></ion-input>
+                   <ion-input label="Password" label-placement="floating" fill="outline" type="password" formControlName="password"></ion-input>
                  </ion-col>
                </ion-row>
              </form>
              <ion-row>
                <ion-col size="12">
-                 <ion-button expand="full" shape="round" color="light">Login</ion-button>
+                 <ion-button expand="full" shape="round" color="light" (click)="login()">Login</ion-button>
                </ion-col>
              </ion-row>
            </ion-card-content>

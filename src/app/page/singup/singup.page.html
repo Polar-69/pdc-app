@@ -16,22 +16,14 @@
                   <ion-col size="6">
                     <ion-input label="SobreNome" label-placement="floating" fill="outline" formControlName="lastname"></ion-input>
                   </ion-col>
-                  <ion-col size="6">
-                    <ion-input label="Email" label-placement="floating" fill="outline" type="email" formControlName="email"></ion-input>
+                  <ion-col size="12">
+                    <ion-input label="Matricula" label-placement="floating" fill="outline" type="text" formControlName="matricula"></ion-input>
                   </ion-col>
-                  <ion-col size="6">
-                    <ion-input label="Telefone" label-placement="floating" fill="outline" formControlName="phone"></ion-input>
-                  </ion-col>
-                  <ion-col size="6">
+
+                  <ion-col size="12">
                     <ion-input label="Senha" label-placement="floating" fill="outline" [type]="showPassword ? 'text' : 'password'" formControlName="password"></ion-input>
                       <ion-button fill="clear" (click)="showPassword = !showPassword" class="show-password-button">
                         <ion-icon [name]="showPassword ? 'eye' : 'eye-off'"></ion-icon>
-                      </ion-button>
-                  </ion-col>
-                  <ion-col size="6">
-                    <ion-input label="Repetir Senha" label-placement="floating" fill="outline" [type]="repeatShowPassword ? 'text' : 'password'" formControlName="repeatPassword"></ion-input>
-                    <ion-button fill="clear" (click)="repeatShowPassword = !repeatShowPassword" class="show-password-button">
-                        <ion-icon [name]="repeatShowPassword ? 'eye' : 'eye-off'"></ion-icon>
                       </ion-button>
                   </ion-col>
                 </ion-row>
@@ -63,21 +55,13 @@
                     <ion-input label="SobreNome" label-placement="floating" fill="outline" formControlName="lastname"></ion-input>
                   </ion-col>
                   <ion-col size="12">
-                    <ion-input label="Email" label-placement="floating" fill="outline" type="email" formControlName="email"></ion-input>
+                    <ion-input label="Matricula" label-placement="floating" fill="outline" type="text" formControlName="matricula"></ion-input>
                   </ion-col>
-                  <ion-col size="12">
-                    <ion-input label="Telefone" label-placement="floating" fill="outline" formControlName="phone"></ion-input>
-                  </ion-col>
+
                   <ion-col size="12">
                     <ion-input label="Senha" label-placement="floating" fill="outline" [type]="showPassword ? 'text' : 'password'" formControlName="password"></ion-input>
                       <ion-button fill="clear" (click)="showPassword = !showPassword" class="show-password-button">
                         <ion-icon [name]="showPassword ? 'eye' : 'eye-off'"></ion-icon>
-                      </ion-button>
-                  </ion-col>
-                  <ion-col size="12">
-                    <ion-input label="Repetir Senha" label-placement="floating" fill="outline" [type]="repeatShowPassword ? 'text' : 'password'" formControlName="repeatPassword"></ion-input>
-                    <ion-button fill="clear" (click)="repeatShowPassword = !repeatShowPassword" class="show-password-button">
-                        <ion-icon [name]="repeatShowPassword ? 'eye' : 'eye-off'"></ion-icon>
                       </ion-button>
                   </ion-col>
                 </ion-row>

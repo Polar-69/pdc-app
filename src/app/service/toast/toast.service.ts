@@ -10,7 +10,7 @@ export class ToastService {
     private toastController: ToastController
   ) { }
 
-  async presentToast(message: string, position: 'top' | 'middle' | 'bottom', color: 'succes'|'warning'|'danger') {
+  async presentToast(message: string, position: 'top' | 'middle' | 'bottom', color: 'success'|'warning'|'danger') {
     const toast = await this.toastController.create({
       message: message,
       duration: 1500,
