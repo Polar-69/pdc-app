@@ -25,12 +25,12 @@ ion-card-title {
     text-align: center;
 }
 ion-col {
-    background-color: rgb(204, 197, 197, 0.93);
+    border-radius: 3rem;
+    background-color: rgba(10, 9, 9, 0.93);
     backdrop-filter: blur(0.1rem);
     width: 1rem;
     margin: 0.5rem;
-    color: black;
-    border-radius: 1.5rem;
+    color: rgb(255, 255, 255);
 }
 ion-col:hover {
     cursor: pointer;
