@@ -11,7 +11,7 @@ ion-content {
     backdrop-filter: blur(0.1rem);
     margin: 0;
     width: 70%;
-    height: 50rem;
+    height: 56rem;
     text-align: center;
     padding: 1rem;
     border-radius: 0 15rem 15rem 0;
@@ -31,6 +31,14 @@ ion-col {
     width: 1rem;
     margin: 0.5rem;
     color: rgb(255, 255, 255);
+    padding: 1.4rem 1.4rem 1.4rem 1.4rem;
+    ion-button {
+        --background: #740303;
+        --color: #FFFFFF;
+    }
+    img {
+        border-radius: 50%;
+    }
 }
 ion-col:hover {
     cursor: pointer;
