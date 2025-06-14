@@ -9,21 +9,20 @@
         <ion-col size="6">
           <ion-card>
             <ion-card-content>
-              <ion-row class="carrinho__items">
+              <ion-row class="carrinho__items" *ngFor="let item of cart">
                 <ion-col size="4">
                   <ion-img class="carrinho__img" src="assets/image/b2ef2e86-d3ae-4a64-82a2-e892adbd5fb9.jpg"></ion-img>
                 </ion-col>
-                 <ion-col size="4" class="carrinho__info__product">
-                  <ion-text class="title">Producto 1</ion-text>
-                  <ion-text class="code">Codigo: 1d111</ion-text>
-                  <ion-text class="price">R$ 10.00</ion-text>
+                 <ion-col size="4" class="carrinho__info__product" >
+                  <ion-text class="title">{{item.nomeProd}}</ion-text>
+                  <ion-text class="price">R$ {{item.valorProd}}</ion-text>
                 </ion-col>
                  <ion-col size="4" class="carrinho__info__quantity">
-                  <ion-button size="small" (click)="addItems()">
+                  <ion-button size="small" (click)="increaseQuantity(item)">
                     <ion-icon slot="icon-only" name="add"></ion-icon>
                   </ion-button>
-                  <ion-text>{{items}}</ion-text>
-                  <ion-button size="small" (click)="removeItems()">
+                  <ion-text>{{item.quantity}}</ion-text>
+                  <ion-button size="small" (click)="decreaseQuantity(item)">
                     <ion-icon slot="icon-only" name="remove"></ion-icon>
                   </ion-button>
                 </ion-col>
@@ -37,7 +36,7 @@
               <ion-row>
                 <ion-col size="12" class="carrinho__button">
                   <ion-button class="carrinho__button__custom">Checkout</ion-button>
-                  <ion-button color="danger" fill="outline">Apagar</ion-button>
+                  <ion-button color="danger" fill="outline" (click)="clearCart()">Apagar</ion-button>
                 </ion-col>
               </ion-row>
             </ion-card-content>
