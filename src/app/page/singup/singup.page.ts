@@ -32,9 +32,10 @@ export class SingupPage implements OnInit {
     this.form = this.fb.group({
       'name': ['',Validators.required],
       "lastname": ['',Validators.required],
-      'matricula': ['',Validators.required],
+      'email': ['',Validators.required],
+      'phone': ['',Validators.required],
+      'cpf': ['',Validators.required],
       'password':['',Validators.required],
-      'repeatPassword':[''],
     })
   }
 
@@ -43,19 +44,6 @@ export class SingupPage implements OnInit {
     console.log(this.passError);
   }
 
-  /*
-  onRepeatPasswordBlur(event:any){
-    this.password = this.form.get('password')?.value
-    this.repeatPassword = this.form.get('repeatPassword')?.value
-    if(this.password != this.repeatPassword){
-      this.toastService.presentToast('As senhas não correspondem','top','danger');
-      this.passError = true;
-      console.log(this.passError);
-      return;
-    }
-    this.passError = false;
-  }
-*/
   signup(){
     this.authService.cadastro(this.form.value).subscribe({
       next: (res) => {

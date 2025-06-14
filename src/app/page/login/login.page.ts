@@ -30,7 +30,7 @@ export class LoginPage implements OnInit {
   ) {
     addIcons({eye, eyeOff})
     this.form = fb.group({
-      'matricula': ['', Validators.required],
+      'email': ['', Validators.required],
       'password':['', Validators.required]
     })
    }

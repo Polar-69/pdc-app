@@ -13,22 +13,23 @@ export class AuthService {
 
   cadastro(data: any) {
     const body = {
-      nomeUser: `${data.name} ${data.lastname}`,
-      matricula: data.matricula,
-      perfil: 1,
-      ativo: 1,
-      Empresa_idEmpresa: 1,
+      nomeCliente: data.name,
+      sobrenome: data.lastname,
+      cpf: data.cpf,
+      telefone: data.phone,
+      email: data.email,
       senha: data.password,
+      Empresa_idEmpresa: 1,
     };
-    return this.httpClient.post('http://localhost:3000/api/auth/cadastro', body);
+    return this.httpClient.post('http://localhost:3000/api/auth/cliente/cadastro', body);
   }
 
   login(data: any) {
     const body = {
-      matricula: data.matricula,
+      email: data.email,
       senha: data.password,
     };
-    return this.httpClient.post('http://localhost:3000/api/auth/login', body);
+    return this.httpClient.post('http://localhost:3000/api/auth/cliente/login', body);
   }
 
   isAuthenticated(): boolean {
