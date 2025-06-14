@@ -31,12 +31,19 @@ export class CarrinhoPage implements OnInit {
   ) {
     addIcons({add,remove});
    }
-  ngOnInit() {
 
+  ionViewWillEnter() {
+  this.loadCart();
+  this.calculateSubtotal();
+    this.calculateTotal();
+  }
+  ngOnInit() {
     this.cart = JSON.parse(localStorage.getItem('cart') || '[]');
     console.log('cantidad de productos',this.cart);
+    this.loadCart();
     this.calculateSubtotal();
     this.calculateTotal();
+
   }
 
  loadCart() {
@@ -72,8 +79,6 @@ decreaseQuantity(item: Product) {
   this.calculateSubtotal();
   this.calculateTotal();
 }
-
-
 
   removeItems(){
     this.items -=1;

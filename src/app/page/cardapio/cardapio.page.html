@@ -11,7 +11,7 @@
           <h4>{{ item.nomeProd }} </h4>
           <h5> R$ {{ item.valorProd }}</h5>
           <div class="button">
-            <ion-button>agregar</ion-button>
+            <ion-button (click)="addToCart(item)">agregar</ion-button>
           </div>
         </ion-col>
       </ion-row>
