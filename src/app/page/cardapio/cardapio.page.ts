@@ -35,7 +35,6 @@ export class CardapioPage {
     this.cardapioService.cardapio().subscribe({
       next: (res: any) => {
         this.products = res.data
-        console.log(this.products);
       },
       error: (err: any) => {
         this.toastService.presentToast('Erro ao realizar login', 'top', 'danger');
@@ -44,23 +43,16 @@ export class CardapioPage {
     });
   }
 
-  addToCart(product: Product) { // Tipar el parámetro correctamente
-  // Recupera el carrito desde LocalStorage y lo convierte en un array tipado
+  addToCart(product: Product) {
   let currentCart: Product[] = JSON.parse(localStorage.getItem('cart') || '[]');
-
-  // Busca si el producto ya está en el carrito
   let existingProduct = currentCart.find((item: Product) => item.idProduto === product.idProduto);
 
   if (existingProduct) {
-    existingProduct.quantity += 1; // Aumenta la cantidad si el producto ya existe
+    existingProduct.quantity += 1;
   } else {
-    currentCart.push({ ...product, quantity: 1 }); // Agrega el producto con cantidad inicial de 1
+    currentCart.push({ ...product, quantity: 1 });
   }
-
-  // Guarda el carrito actualizado en LocalStorage
   localStorage.setItem('cart', JSON.stringify(currentCart));
-
-  console.log('Carrito actualizado:', currentCart);
 }
 
 

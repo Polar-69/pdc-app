@@ -33,13 +33,12 @@ export class CarrinhoPage implements OnInit {
    }
 
   ionViewWillEnter() {
-  this.loadCart();
-  this.calculateSubtotal();
+    this.loadCart();
+    this.calculateSubtotal();
     this.calculateTotal();
   }
   ngOnInit() {
     this.cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    console.log('cantidad de productos',this.cart);
     this.loadCart();
     this.calculateSubtotal();
     this.calculateTotal();
@@ -88,16 +87,11 @@ decreaseQuantity(item: Product) {
 
   calculateSubtotal() {
     this.subTotal = this.cart.reduce((acc, item) => {
-    console.log(`Processing: valorProd=${item.valorProd}, quantity=${item.quantity}`);
-
     const valorProd = Number(item.valorProd) || 0;
-    const quantity = Number(item.quantity) || 1; // Assign 1 if empty
-
+    const quantity = Number(item.quantity) || 1; // Assign 1 if empt
     return acc + (valorProd * quantity);
   }, 0);
-
-  console.log('Subtotal value:', this.subTotal);
-}
+  }
 
   calculateTotal(){
     this.total = this.subTotal + this.delivery - this.desc;

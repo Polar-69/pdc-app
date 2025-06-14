@@ -22,12 +22,16 @@ export class HeaderComponent  implements OnInit {
     addIcons({personCircleOutline, chevronDownCircle, exitOutline})
   }
 
-  ngOnInit() {
-    if (localStorage.getItem('token')) {
-    this.login = !!this.dataService.getLogin();
-    console.log(this.login)
-    }
+ ngOnInit() {
+  const token = localStorage.getItem('token');
+  console.log('Token en LocalStorage:', token);
+
+  if (token) {
+    const loginValue = this.dataService.getLogin();
+    this.login = loginValue === "true"; // Convierte correctamente el valor
+    console.log('Estado de login:', this.login);
   }
+}
 
   goToSingup(){
     this.router.navigateByUrl('singup');

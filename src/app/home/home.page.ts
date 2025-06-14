@@ -6,6 +6,7 @@ import { DataService } from '../service/data/data.service';
 import { CardapioService } from '../service/cardapio/cardapio.service';
 import { ToastService } from '../service/toast/toast.service';
 import { CommonModule } from '@angular/common';
+import { Product } from '../models/product.model';
 
 @Component({
   selector: 'app-home',
@@ -15,6 +16,7 @@ import { CommonModule } from '@angular/common';
 })
 export class HomePage implements OnInit {
   products:any
+  cart: any[] = [];
   constructor(
     private dataService: DataService,
     private cardapioService: CardapioService,
@@ -22,7 +24,6 @@ export class HomePage implements OnInit {
   ) {}
 
   ngOnInit(): void {
-   console.log(localStorage);
    this.dataService.setLogin(localStorage.getItem('token') ? 'true' : 'false');
    this.getOffer();
   }
@@ -31,12 +32,23 @@ export class HomePage implements OnInit {
     return this.cardapioService.offer().subscribe({
       next: (res: any) => {
         this.products = res.data
-        console.log(this.products);
       },
       error: (err: any) => {
-        this.toastService.presentToast('Erro ao realizar login', 'top', 'danger');
+        this.toastService.presentToast('Erro ao buscar ofertas', 'top', 'danger');
         console.error(err);
       }
     });
+  }
+
+  addToCart(product: Product) {
+    let currentCart: Product[] = JSON.parse(localStorage.getItem('cart') || '[]');
+    let existingProduct = currentCart.find((item: Product) => item.idProduto === product.idProduto);
+
+    if (existingProduct) {
+      existingProduct.quantity += 1;
+    } else {
+      currentCart.push({ ...product, quantity: 1 });
+    }
+    localStorage.setItem('cart', JSON.stringify(currentCart));
   }
 }

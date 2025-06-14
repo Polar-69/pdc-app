@@ -16,7 +16,7 @@ export class CardapioService {
   }
 
   offer(){
-     const enterprise = 1
+    const enterprise = 1
     return this.httpClient.get('http://localhost:3000/api/produtos/ofertas/' + enterprise);
   }
 }
