@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonRow, IonButton, IonCol, IonRadio, IonLabel, IonItem, IonCardContent, IonCard, IonCardTitle, IonCardHeader, IonText } from '@ionic/angular/standalone';
 import { HeaderComponent } from 'src/app/component/header/header.component';
 import { FooterComponent } from 'src/app/component/footer/footer.component';
-import jsPDF from 'jspdf';
+import {jsPDF} from 'jspdf';
 import { ToastService } from 'src/app/service/toast/toast.service';
 import { Router } from '@angular/router';
 
