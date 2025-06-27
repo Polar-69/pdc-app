@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -8,7 +9,12 @@ export class AuthService {
 
   constructor(
     private httpClient: HttpClient,
-    ) { }
+    ) {
+      const token = localStorage.getItem('token');
+        if (token) {
+          this.setLoginState(true);
+        }
+     }
 
 
   cadastro(data: any) {
@@ -32,8 +38,10 @@ export class AuthService {
     return this.httpClient.post('http://localhost:3000/api/auth/cliente/login', body);
   }
 
-  isAuthenticated(): boolean {
-    const token = localStorage.getItem('token');
-    return !!token; // Retorna true si hay token, false si no
+ private loginState = new BehaviorSubject<boolean>(false);
+  loginState$ = this.loginState.asObservable();
+  setLoginState(value: boolean) {
+    this.loginState.next(value);
   }
+
 }

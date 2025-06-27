@@ -53,6 +53,7 @@ export class CardapioPage {
     currentCart.push({ ...product, quantity: 1 });
   }
   localStorage.setItem('cart', JSON.stringify(currentCart));
+  this.toastService.presentToast('Produto adicionado ao carrinho', 'top', 'success');
 }
 
 
