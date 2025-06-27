@@ -1,4 +1,21 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
- 
+  <ion-menu side="start" contentId="main-content">
+  <ion-header>
+    <ion-toolbar class="back-color">
+      <ion-img class="img" src="assets/logo.jpeg"></ion-img>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content class="content-menu">
+    <ion-list>
+      <ion-menu-toggle auto-hide="true">
+        <ion-item (click)="goToHome()">Inicio</ion-item>
+        <ion-item (click)="goToCardapio()">Cardápio</ion-item>
+        <ion-item  (click)="goToCarrinho()">Carrinho</ion-item>
+        <ion-item  (click)="goToLogin()">Login</ion-item>
+      </ion-menu-toggle>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+ <ion-router-outlet id="main-content"></ion-router-outlet>
+
 </ion-app>

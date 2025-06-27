@@ -47,6 +47,7 @@ export class CarrinhoPage implements OnInit {
 
  loadCart() {
   this.cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  console.log('carrinho', this.cart);
 }
 
 increaseQuantity(item: Product) {

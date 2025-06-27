@@ -41,3 +41,28 @@
 ion-content{
   --background: transparent;
 }
+
+ion-img::part(image) {
+    border-radius: 100%;
+    width: 8rem;
+    padding: 0 2.5rem 0 2.5rem;
+}
+
+.back-color {
+    --background: linear-gradient(to bottom right, #560000, #D40C0C);
+    padding: 10px;
+}
+
+.content-menu{
+   --background: linear-gradient(to bottom right, #560000, #D40C0C);
+    .list-md{
+      background: none;
+        ion-item{
+          --background: none;
+          color: white;
+        }
+    }
+}
+
+
+

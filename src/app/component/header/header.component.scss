@@ -1,6 +1,7 @@
 
 .back-color {
-    background: linear-gradient(to bottom right, #560000, #D40C0C);
+    --background: linear-gradient(to bottom right, #560000, #D40C0C);
+    padding: 10px;
 }
 
 ion-img::part(image) {
@@ -82,4 +83,9 @@ a:hover {
 }
 .button-icon-link{
   font-size: 1.5rem !important;
+}
+
+ion-menu-button{
+  font-size: 2rem !important;
+  color: white !important;
 }
