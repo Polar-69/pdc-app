@@ -25,6 +25,18 @@ export const routes: Routes = [
     path: 'carrinho',
     loadComponent: () => import('./page/carrinho/carrinho.page').then( m => m.CarrinhoPage)
   },
+  {
+    path: 'endereco',
+    loadComponent: () => import('./page/endereco/endereco.page').then( m => m.EnderecoPage)
+  },
+  {
+    path: 'forma-pag',
+    loadComponent: () => import('./page/forma-pag/forma-pag.page').then( m => m.FormaPagPage)
+  },
+  {
+    path: 'resumo-comp',
+    loadComponent: () => import('./page/resumo-comp/resumo-comp.page').then( m => m.ResumoCompPage)
+  },
 
 
 ];

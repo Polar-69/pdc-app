@@ -9,6 +9,7 @@ import { add, remove } from 'ionicons/icons';
 import { DataService } from 'src/app/service/data/data.service';
 import { CartService } from 'src/app/service/cart/cart.service';
 import { Product } from 'src/app/models/product.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-carrinho',
@@ -26,6 +27,7 @@ export class CarrinhoPage implements OnInit {
   total: number = 0;
   cart: Product[] = [];
   constructor(
+    private router: Router,
     private cartService: CartService,
     private cdRef: ChangeDetectorRef,
   ) {
@@ -101,5 +103,8 @@ decreaseQuantity(item: Product) {
     this.cartService.clearCart();
     window.location.reload();
 
+  }
+  goToFormPag(){
+    this.router.navigateByUrl('forma-pag');
   }
 }

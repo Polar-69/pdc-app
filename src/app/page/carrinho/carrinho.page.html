@@ -30,12 +30,11 @@
               <ion-row class="carrinho__total">
                 <ion-text>SubTotal: R$ {{subTotal}}</ion-text>
                 <ion-text class="carrinho__desconto">Desconto: R$ </ion-text>
-                <ion-text class="carrinho__frete">Frete: R$</ion-text>
                 <ion-text>Total: R$ {{total}}</ion-text>
               </ion-row>
               <ion-row>
                 <ion-col size="12" class="carrinho__button">
-                  <ion-button class="carrinho__button__custom">Checkout</ion-button>
+                  <ion-button class="carrinho__button__custom" (click)="goToFormPag()">Seguinte</ion-button>
                   <ion-button color="danger" fill="outline" (click)="clearCart()">Apagar</ion-button>
                 </ion-col>
               </ion-row>
