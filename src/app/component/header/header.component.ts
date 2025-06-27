@@ -22,16 +22,13 @@ export class HeaderComponent  implements OnInit {
     addIcons({personCircleOutline, chevronDownCircle, exitOutline})
   }
 
- ngOnInit() {
-  const token = localStorage.getItem('token');
-  console.log('Token en LocalStorage:', token);
-
-  if (token) {
-    const loginValue = this.dataService.getLogin();
-    this.login = loginValue === "true"; // Convierte correctamente el valor
-    console.log('Estado de login:', this.login);
+  ngOnInit() {
+    this.authService.loginState$.subscribe((estado) => {
+      this.login = estado;
+      console.log('Estado de login actualizado:', this.login);
+    });
   }
-}
+
 
   goToSingup(){
     this.router.navigateByUrl('singup');
@@ -52,6 +49,7 @@ export class HeaderComponent  implements OnInit {
   logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+    localStorage.removeItem('cart');
     this.dataService.setLogin('false');
     window.location.reload();
   }
