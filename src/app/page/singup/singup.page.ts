@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonRow, IonCard, IonCardHeader, IonCol, IonImg, IonButton, IonCardContent, IonList, IonItem, IonInput, IonText, IonIcon } from '@ionic/angular/standalone';
 import { HeaderAuthComponent } from 'src/app/component/header-auth/header-auth.component';
 import { addIcons } from 'ionicons';
@@ -32,10 +32,11 @@ export class SingupPage implements OnInit {
     this.form = this.fb.group({
       'name': ['',Validators.required],
       "lastname": ['',Validators.required],
-      'email': ['',Validators.required],
+      'email': ['',[Validators.required, Validators.email]],
       'phone': ['',Validators.required],
       'cpf': ['',Validators.required],
-      'password':['',Validators.required],
+      'password':['',[Validators.required, Validators.minLength(8), this.validaMayuscula]],
+      'repeatPassword': [''],
     })
   }
 
@@ -54,6 +55,19 @@ export class SingupPage implements OnInit {
         console.error(err);
         this.toastService.presentToast('Erro ao realizar cadastro. Tente novamente.','top','danger');
       }
-  });
-}
+    });
+  }
+  validaMayuscula(control: AbstractControl): ValidationErrors | null {
+    const valor = control.value;
+    if (valor && !/[A-Z]/.test(valor)) {
+      return { sinMayuscula: true };
+    }
+    return null;
+  }
+  checkPassword() {
+    this.passError = this.form.get('password')?.value !== this.form.get('repeatPassword')?.value;
+    if (this.passError) {
+      this.toastService.presentToast('As senhas não coincidem.','top','danger');
+    }
+  }
 }

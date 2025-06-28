@@ -11,7 +11,7 @@
             <ion-card-content>
               <ion-row class="carrinho__items" *ngFor="let item of cart">
                 <ion-col size="4">
-                  <ion-img class="carrinho__img" src="assets/image/b2ef2e86-d3ae-4a64-82a2-e892adbd5fb9.jpg"></ion-img>
+                  <ion-img class="carrinho__img" src={{item.imagem}}></ion-img>
                 </ion-col>
                  <ion-col size="4" class="carrinho__info__product" >
                   <ion-text class="title">{{item.nomeProd}}</ion-text>

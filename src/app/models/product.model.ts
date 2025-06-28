@@ -3,4 +3,5 @@ export interface Product {
   nomeProd: string;
   valorProd: string;
   quantity: number;
+  imagem:string
 }

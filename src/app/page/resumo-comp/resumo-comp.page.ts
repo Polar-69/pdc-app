@@ -20,6 +20,7 @@ export class ResumoCompPage implements OnInit {
   summary:any = {};
   user: any = {}
   pagamento: any;
+  total:any = 0;
 
   constructor(
     private toast: ToastService,
@@ -30,6 +31,10 @@ export class ResumoCompPage implements OnInit {
     this.summary = JSON.parse(localStorage.getItem('cart') || '[]');
     this.pagamento = this.summary[0]?.formaPagamento;
     this.user = JSON.parse(localStorage.getItem('user') || '{}');
+    this.total = this.summary.reduce((acc: number, item: any) => {
+      return acc + (item.valorProd * item.quantity);
+    }, 0);
+
     console.log('Carrinho carregado:', this.summary);
   }
 

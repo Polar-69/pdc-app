@@ -25,11 +25,13 @@
                   <ion-text class="card-text">{{item.descricaoProd}}</ion-text>
                   <ion-text class="card-text">{{item.quantity}}</ion-text>
                   <ion-text class="card-text">R${{item.valorProd}}</ion-text>
-                    <ion-text class="card-text">R${{ (item.valorProd * item.quantity) | number:'1.2-2' }}</ion-text>
+                  <ion-text class="card-text">R${{ (item.valorProd * item.quantity) | number:'1.2-2' }}</ion-text>
                 </ion-col>
               </ion-row>
               <ion-row class="card ">
-                <ion-text class="card-text card-total">Total: </ion-text>
+                <ion-text class="card-text card-total">
+                  Total: R${{ total | number:'1.2-2' }}
+                </ion-text>
                 <ion-text class="card-text card-total">Método de pagamento: {{pagamento}} </ion-text>
               </ion-row>
               <ion-row class="card">

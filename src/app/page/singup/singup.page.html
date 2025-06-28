@@ -17,10 +17,14 @@
                     <ion-input label="SobreNome" label-placement="floating" fill="outline" formControlName="lastname"></ion-input>
                   </ion-col>
                   <ion-col size="12">
-                    <ion-input label="Email" label-placement="floating" fill="outline" type="email"></ion-input>
+                    <ion-input label="Email" label-placement="floating" fill="outline" type="email" formControlName="email"></ion-input>
                   </ion-col>
+                    <ion-text class="text-error" color="ligth" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+                       <small *ngIf="form.get('email')?.errors?.['required']">Email é obrigatório.</small>
+                       <small *ngIf="form.get('email')?.errors?.['email']">Email invalido.</small>
+                    </ion-text>
                   <ion-col size="12">
-                    <ion-input label="Telefone" label-placement="floating" fill="outline" ></ion-input>
+                    <ion-input label="Telefone" label-placement="floating" fill="outline" formControlName="phone"></ion-input>
                   </ion-col>
                   <ion-col size="12">
                     <ion-input label="Senha" label-placement="floating" fill="outline" [type]="showPassword ? 'text' : 'password'" formControlName="password"></ion-input>
@@ -28,14 +32,19 @@
                         <ion-icon [name]="showPassword ? 'eye' : 'eye-off'"></ion-icon>
                       </ion-button>
                   </ion-col>
+                   <ion-text class="text-error" color="ligth" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+                          <small *ngIf="form.get('password')?.errors?.['required']">Senha é obrigatória.</small>
+                          <small *ngIf="form.get('password')?.errors?.['minlength']">A senha deve ter pelo menos 6 caracteres.</small>
+                          <small *ngIf="form.get('password')?.errors?.['sinMayuscula']">A senha deve ter pelo menos 1 Maiuscula.</small>
+                    </ion-text>
                   <ion-col size="12">
-                    <ion-input label="Repetir Senha" label-placement="floating" fill="outline" type="password"></ion-input>
+                    <ion-input (ionBlur)="checkPassword()" label="Repetir Senha" label-placement="floating" fill="outline" type="password" formControlName="repeatPassword"></ion-input>
                   </ion-col>
                 </ion-row>
               </form>
               <ion-row>
                 <ion-col size="12">
-                  <ion-button expand="full" shape="round" color="light" [disabled]="!form.valid" (click)="signup()">Cadastro</ion-button>
+                  <ion-button expand="full" shape="round" color="light" (click)="signup()">Cadastro</ion-button>
                 </ion-col>
               </ion-row>
             </ion-card-content>
