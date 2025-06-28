@@ -1,0 +1,54 @@
+<app-header></app-header>
+<ion-content [fullscreen]="true">
+  <ion-row>
+    <ion-card class="card-main">
+      <ion-card-header>
+        <ion-card-title>Resumo </ion-card-title>
+      </ion-card-header>
+      <ion-row>
+        <ion-col size="11">
+          <ion-card>
+            <ion-card-content>
+              <ion-row class="card">
+                  <ion-text class="card-text">Nome da loja: PDC</ion-text>
+                  <ion-text class="card-text">Endereço: Guará I QI 8 - Guará, Brasília - DF, 71010-095</ion-text>
+                  <ion-text class="card-text">Telefone: </ion-text>
+              </ion-row>
+               <ion-row class="card">
+                <ion-text class="card-text">Nome do cliente:  {{user.nome}} {{user.sobrenome}} </ion-text>
+                <ion-text class="card-text">Telefone do cliente:  {{user.telefone}} </ion-text>
+                 <ion-text class="card-text">Doc do cliente:  {{user.cpf}}</ion-text>
+              </ion-row>
+              <ion-row class="card">
+                <ion-text class="card-text">Produtos:</ion-text>
+                <ion-col size="12" *ngFor="let item of summary" class="card-col">
+                  <ion-text class="card-text">{{item.descricaoProd}}</ion-text>
+                  <ion-text class="card-text">{{item.quantity}}</ion-text>
+                  <ion-text class="card-text">R${{item.valorProd}}</ion-text>
+                  <ion-text class="card-text">R${{ (item.valorProd * item.quantity) | number:'1.2-2' }}</ion-text>
+                </ion-col>
+              </ion-row>
+              <ion-row class="card ">
+                <ion-text class="card-text card-total">
+                  Total: R${{ total | number:'1.2-2' }}
+                </ion-text>
+                <ion-text class="card-text card-total">Método de pagamento: {{pagamento}} </ion-text>
+              </ion-row>
+              <ion-row class="card">
+                <ion-text class="card-text card-close">"Obrigado pela sua compra!"</ion-text>
+              </ion-row>
+              <ion-row>
+                <ion-col size="12" class="carrinho__button">
+                  <ion-button class="carrinho__button__custom" (click)="generarPdf()">Confirmar</ion-button>
+                </ion-col>
+              </ion-row>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-card>
+  </ion-row>
+  <ion-row>
+    <app-footer></app-footer>
+  </ion-row>
+</ion-content>

@@ -5,6 +5,9 @@ import { IonContent, IonHeader, IonTitle, IonToolbar, IonRow, IonCol, IonButton,
 import { HeaderAuthComponent } from 'src/app/component/header-auth/header-auth.component';
 import { addIcons } from 'ionicons';
 import { eye, eyeOff } from 'ionicons/icons';
+import { ToastService } from 'src/app/service/toast/toast.service';
+import { AuthService } from 'src/app/service/auth/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -20,7 +23,10 @@ export class LoginPage implements OnInit {
   passShow: boolean = false;
   repeatPassShow: boolean = false;
   constructor(
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private toastService: ToastService,
+    private authService: AuthService,
+    private router: Router,
   ) {
     addIcons({eye, eyeOff})
     this.form = fb.group({
@@ -30,6 +36,23 @@ export class LoginPage implements OnInit {
    }
 
   ngOnInit() {
+  }
+
+  login() {
+    this.authService.login(this.form.value).subscribe({
+      next: (res: any) => {
+        console.log('Login realizado com sucesso:', res);
+        this.toastService.presentToast('Login realizado com sucesso', 'top', 'success');
+        localStorage.setItem('token', res.token);
+        localStorage.setItem('user', JSON.stringify(res.cliente));
+        this.authService.setLoginState(true); // Notifica a otros componentes
+        this.router.navigateByUrl('/home');
+      },
+      error: (err: any) => {
+        this.toastService.presentToast('Erro ao realizar login', 'top', 'danger');
+        console.error(err);
+      }
+    });
   }
 
 }

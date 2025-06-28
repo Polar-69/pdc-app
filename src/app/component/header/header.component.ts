@@ -1,24 +1,38 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { AuthService } from 'src/app/service/auth/auth.service';
+import { DataService } from 'src/app/service/data/data.service';
+import { chevronDownCircle, exitOutline, personAddOutline, personCircleOutline } from 'ionicons/icons';
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
-  imports:[IonicModule]
+  imports:[IonicModule, CommonModule]
 })
 export class HeaderComponent  implements OnInit {
-
+  login: boolean = false;
   constructor(
-    private router: Router
-  ) { }
+    private router: Router,
+    private dataService: DataService,
+    private authService: AuthService,
+  ) {
+    addIcons({personCircleOutline, chevronDownCircle, exitOutline})
+  }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.authService.loginState$.subscribe((estado) => {
+      this.login = estado;
+      console.log('Estado de login actualizado:', this.login);
+    });
+  }
+
 
   goToSingup(){
     this.router.navigateByUrl('singup');
   }
-
   goToLogin(){
     this.router.navigateByUrl('login');
   }
@@ -30,5 +44,13 @@ export class HeaderComponent  implements OnInit {
   }
   goToCarrinho(){
     this.router.navigateByUrl('carrinho');
+  }
+
+  logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    localStorage.removeItem('cart');
+    this.dataService.setLogin('false');
+    window.location.reload();
   }
 }

@@ -9,10 +9,9 @@ ion-row {
   padding-top: 3rem;
 }
 .card-main {
-
     background: rgb(255, 255, 255, 0.2);
     margin-top: 0;
-    min-width: 80%;
+    min-width: 100%;
 }
 
 ion-card-title {
@@ -23,6 +22,16 @@ ion-card-title {
     z-index: 2;
     text-align: center;
 }
+
+ion-card-content{
+  text-align: center;
+}
+
+.buttons{
+  display: flex;
+  justify-content: center;
+}
+
 .ofer {
     color: #FFF;
     width: 1000px;
@@ -30,5 +39,13 @@ ion-card-title {
 .card-oferta {
   height: 20rem;
   margin-bottom: 3rem;
+}
+
+ion-button {
+  --background: #740303;
+  --color: #FFFFFF;
+}
+img {
+  border-radius: 50%;
 }
 

@@ -10,11 +10,28 @@
       <ion-button class="button" size="mediun" (click)="goToCarrinho()">carrinho</ion-button>
     </div>
   </ion-col>
-  <ion-col size=3 class="buttons"><!--Cadastro/login-->
+  <ion-col size=3 class="buttons" *ngIf="!login"><!--Cadastro/login-->
     <ion-button class="cad" color="dark" size="mediun" (click)="goToSingup()">Cadastro</ion-button>
     <ion-button class="log" color="light" size="mediun"(click)="goToLogin()">Login</ion-button>
   </ion-col>
+  <ion-col size=3 class="ion-justify-content-end" *ngIf="login"><!--Cadastro/login-->
+    <div class="header-icon">
+      <!--<ion-icon name="person-circle-outline" ></ion-icon>-->
+       <ion-fab slot="fixed"  horizontal="end" [edge]="true">
+    <ion-fab-button>
+      <ion-icon name="person-circle-outline"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="bottom">
+      <ion-fab-button class="button-icon" (click)="logout()">
+        <ion-icon name="exit-outline" class="button-icon-link"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+    </div>
+  </ion-col>
 </ion-row>
+<a href="https://maps.app.goo.gl/5Hd52vySgC1KMESk7" target="_blank">
 <ion-row class="address">
-  <ion-text><a href="https://maps.app.goo.gl/5Hd52vySgC1KMESk7" target="_blank">Guará I QI 8 - Guará, Brasília - DF, 71010-095</a></ion-text>
+  <ion-text>Guará I QI 8 - Guará, Brasília - DF, 71010-095</ion-text>
 </ion-row>
+</a>

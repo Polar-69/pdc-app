@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonRow, IonCard, IonCardHeader, IonCardTitle, IonCol, IonCardContent, IonImg, IonText, IonIcon, IonButton, IonInput } from '@ionic/angular/standalone';
@@ -6,6 +6,10 @@ import { HeaderComponent } from 'src/app/component/header/header.component';
 import { FooterComponent } from 'src/app/component/footer/footer.component';
 import { addIcons } from 'ionicons';
 import { add, remove } from 'ionicons/icons';
+import { DataService } from 'src/app/service/data/data.service';
+import { CartService } from 'src/app/service/cart/cart.service';
+import { Product } from 'src/app/models/product.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-carrinho',
@@ -17,23 +21,66 @@ import { add, remove } from 'ionicons/icons';
 export class CarrinhoPage implements OnInit {
   items: number = 1;
   subTotal: number = 0;
-  price: number = 10.50;
+  price: number = 0;
   desc: number = 0;
   delivery: number = 0;
   total: number = 0;
-  constructor() {
+  cart: Product[] = [];
+  constructor(
+    private router: Router,
+    private cartService: CartService,
+    private cdRef: ChangeDetectorRef,
+  ) {
     addIcons({add,remove});
    }
-  ngOnInit() {
+
+  ionViewWillEnter() {
+    this.loadCart();
     this.calculateSubtotal();
     this.calculateTotal();
+  }
+  ngOnInit() {
+    //this.cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    this.loadCart();
+    this.calculateSubtotal();
+    this.calculateTotal();
+
   }
 
-  addItems() {
-    this.items += 1;
-    this.calculateSubtotal();
-    this.calculateTotal();
+ loadCart() {
+  this.cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  console.log('Carrinho carregado:', this.cart);
+}
+
+increaseQuantity(item: Product) {
+  let currentCart: Product[] = JSON.parse(localStorage.getItem('cart') || '[]');
+  let existingProduct = currentCart.find(product => product.idProduto === item.idProduto);
+
+  if (existingProduct) {
+    existingProduct.quantity += 1;
+    localStorage.setItem('cart', JSON.stringify(currentCart));
   }
+
+  this.loadCart();
+  this.calculateSubtotal();
+  this.calculateTotal();
+}
+
+decreaseQuantity(item: Product) {
+  let currentCart: Product[] = JSON.parse(localStorage.getItem('cart') || '[]');
+  let existingProduct = currentCart.find(product => product.idProduto === item.idProduto);
+
+  if (existingProduct && existingProduct.quantity > 1) {
+    existingProduct.quantity -= 1;
+    localStorage.setItem('cart', JSON.stringify(currentCart));
+  } else if (existingProduct) {
+    currentCart = currentCart.filter(product => product.idProduto !== item.idProduto);
+    localStorage.setItem('cart', JSON.stringify(currentCart));
+  }
+  this.loadCart();
+  this.calculateSubtotal();
+  this.calculateTotal();
+}
 
   removeItems(){
     this.items -=1;
@@ -42,11 +89,23 @@ export class CarrinhoPage implements OnInit {
   }
 
   calculateSubtotal() {
-    this.subTotal = this.items * this.price;
+    this.subTotal = this.cart.reduce((acc, item) => {
+    const valorProd = Number(item.valorProd) || 0;
+    const quantity = Number(item.quantity) || 1; // Assign 1 if empt
+    return acc + (valorProd * quantity);
+  }, 0);
   }
 
   calculateTotal(){
     this.total = this.subTotal + this.delivery - this.desc;
   }
 
+  clearCart(){
+    this.cartService.clearCart();
+    window.location.reload();
+
+  }
+  goToFormPag(){
+    this.router.navigateByUrl('forma-pag');
+  }
 }

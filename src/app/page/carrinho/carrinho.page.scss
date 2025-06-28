@@ -1,5 +1,5 @@
 ion-content {
-  background-image: url('../../../assets/wall-card.jpg') !important;
+  background-image: url('../../../assets/wall-ped.jpg') !important;
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -25,7 +25,14 @@ ion-card-title {
     text-align: center;
 }
 ion-col {
-
+  ion-card {
+    border-radius: 3rem;
+    background-color: rgba(10, 9, 9, 0.93);
+    backdrop-filter: blur(0.1rem);
+  }
+  ion-card-content{
+    margin: 1.4rem 1.4rem 1.4rem 1.4rem;
+  }
 }
 ion-col:hover {
     cursor: pointer;
