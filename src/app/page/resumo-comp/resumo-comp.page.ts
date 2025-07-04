@@ -7,6 +7,7 @@ import { FooterComponent } from 'src/app/component/footer/footer.component';
 import {jsPDF} from 'jspdf';
 import { ToastService } from 'src/app/service/toast/toast.service';
 import { Router } from '@angular/router';
+import { CartService } from 'src/app/service/cart/cart.service';
 
 
 @Component({
@@ -21,16 +22,26 @@ export class ResumoCompPage implements OnInit {
   user: any = {}
   pagamento: any;
   total:any = 0;
+  token: string = '';
+  document: any;
 
   constructor(
     private toast: ToastService,
     private router: Router,
+    private cartService: CartService,
   ) { }
 
   ngOnInit() {
     this.summary = JSON.parse(localStorage.getItem('cart') || '[]');
     this.pagamento = this.summary[0]?.formaPagamento;
+    if (this.pagamento === 'pix') {
+      this.pagamento = 1;
+    }
+    if( this.pagamento === 'debito') {
+      this.pagamento = 3;
+    }
     this.user = JSON.parse(localStorage.getItem('user') || '{}');
+    this.token = localStorage.getItem('token') || '';
     this.total = this.summary.reduce((acc: number, item: any) => {
       return acc + (item.valorProd * item.quantity);
     }, 0);
@@ -94,6 +105,34 @@ export class ResumoCompPage implements OnInit {
   }
 
   clearCart(){
-    localStorage.removeItem('cart');
+    this.cartService.clearCart();
+  }
+
+ buildDocument() {
+   return {
+    Empresa_idEmpresa: 1,
+    formPgto: this.pagamento,
+    cliente: this.user.id,
+    produtos: this.summary.map((item: any) => ({
+      Produto_idProduto: item.idProduto,
+      qntItem: item.quantity,
+      valorItem: parseFloat(item.valorProd)
+    }))
+  };
+}
+  saveCart() {
+    this.document = this.buildDocument();
+    console.log('Salvando pedido:', this.document);
+    this.cartService.saveCart(this.document, this.token).subscribe({
+      next: (response: any) => {
+        console.log('Pedido salvo com sucesso:', response);
+        this.toast.presentToast('Pedido solicitado com sucesso ✅', 'top', 'success');
+        this.generarPdf();
+      },
+      error: (error: any) => {
+        console.error('Erro ao salvar pedido:', error);
+        this.toast.presentToast('Erro ao solicitar pedido ❌', 'top', 'danger');
+      }
+    });
   }
 }

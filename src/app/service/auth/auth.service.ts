@@ -27,7 +27,7 @@ export class AuthService {
       senha: data.password,
       Empresa_idEmpresa: 1,
     };
-    return this.httpClient.post('http://localhost:3000/api/auth/cliente/cadastro', body);
+    return this.httpClient.post('http://localhost:3000/api/clientes', body);
   }
 
   login(data: any) {
@@ -42,6 +42,12 @@ export class AuthService {
   loginState$ = this.loginState.asObservable();
   setLoginState(value: boolean) {
     this.loginState.next(value);
+  }
+
+  isAuthenticated(): boolean {
+    // Ejemplo básico: verifica si existe un token en localStorage
+    const token = localStorage.getItem('token');
+    return !!token;
   }
 
 }

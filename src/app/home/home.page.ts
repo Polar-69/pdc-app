@@ -26,11 +26,13 @@ export class HomePage implements OnInit {
   ngOnInit(): void {
    this.dataService.setLogin(localStorage.getItem('token') ? 'true' : 'false');
    this.getOffer();
+   console.log('Token:', localStorage);
   }
 
   getOffer(){
     return this.cardapioService.offer().subscribe({
       next: (res: any) => {
+        console.log(res);
         this.products = res.data
       },
       error: (err: any) => {

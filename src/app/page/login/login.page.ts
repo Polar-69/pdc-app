@@ -43,7 +43,7 @@ export class LoginPage implements OnInit {
       next: (res: any) => {
         console.log('Login realizado com sucesso:', res);
         this.toastService.presentToast('Login realizado com sucesso', 'top', 'success');
-        localStorage.setItem('token', res.token);
+        localStorage.setItem('token', res.apiToken);
         localStorage.setItem('user', JSON.stringify(res.cliente));
         this.authService.setLoginState(true); // Notifica a otros componentes
         this.router.navigateByUrl('/home');

@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -5,8 +6,9 @@ import { Injectable } from '@angular/core';
 })
 export class CartService {
   private cart: any[] = [];
+  summary: any = {};
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
    addToCart(product: any) {
     const existingProduct = this.cart.find(item => item.idProduto === product.idProduto);
@@ -25,5 +27,26 @@ export class CartService {
     localStorage.removeItem('cart');
   }
 
+  saveCart(summary: any, token: any) {
+  const url = 'http://localhost:3000/api/pedidos';
+  const body = summary;
+
+  console.log('Salvando pedido:', body);
+
+  return this.http.post(url, body, {
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    }
+  })
+}
+
+
+  loadCart() {
+    const cartData = localStorage.getItem('cart');
+    if (cartData) {
+      this.cart = JSON.parse(cartData);
+    }
+  }
 
 }
