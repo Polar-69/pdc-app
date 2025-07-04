@@ -40,6 +40,22 @@ export const routes: Routes = [
     path: 'resumo-comp',
     loadComponent: () => import('./page/resumo-comp/resumo-comp.page').then( m => m.ResumoCompPage)
   },
+  {
+    path: 'empresa-cadastro',
+    loadComponent: () => import('./page/empresa-cadastro/empresa-cadastro.page').then( m => m.EmpresaCadastroPage)
+  },
+  {
+    path: 'painel-funcionario',
+    loadComponent: () => import('./page/painel-funcionario/painel-funcionario.page').then( m => m.PainelFuncionarioPage)
+  },
+  {
+    path: 'login-funcionario',
+    loadComponent: () => import('./page/login-funcionario/login-funcionario.page').then( m => m.LoginFuncionarioPage)
+  },
+  {
+    path: 'esqueceu-senha',
+    loadComponent: () => import('./page/esqueceu-senha/esqueceu-senha.page').then( m => m.EsqueceuSenhaPage)
+  },
 
 
 ];

@@ -1,0 +1,67 @@
+<app-header-auth></app-header-auth>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="ion-hide-lg-down">
+     <ion-row class="ion-justify-content-center">
+       <ion-col size="4">
+         <ion-card>
+           <ion-card-header>
+             <ion-title>Solicitação de Senha</ion-title>
+           </ion-card-header>
+           <ion-card-content>
+             <form [formGroup]="form">
+               <ion-row>
+                 <ion-col size="12">
+                    <ion-input label="email" label-placement="floating" fill="outline" type="email" formControlName="email"></ion-input>
+                 </ion-col>
+                 <ion-col size="12">
+                   <ion-input label="cpf" label-placement="floating" fill="outline" type="email" formControlName="cpf"></ion-input>
+                 </ion-col>
+               </ion-row>
+             </form>
+             <ion-row>
+               <ion-col size="12">
+                 <ion-button expand="full" shape="round" color="light" [disabled]="!form.valid" (click)="senha()">Solicitar nova senha</ion-button>
+               </ion-col>
+             </ion-row>
+           </ion-card-content>
+         </ion-card>
+       </ion-col>
+     </ion-row>
+  </div>
+  <div class="ion-hide-lg-up">
+     <ion-row class="ion-justify-content-center">
+       <ion-col size="12">
+         <ion-card>
+           <ion-card-header>
+             <ion-title>Login</ion-title>
+           </ion-card-header>
+           <ion-card-content>
+             <form [formGroup]="form">
+               <ion-row>
+                 <ion-col size="12">
+                    <ion-input label="Usuário" label-placement="floating" fill="outline" formControlName="email"></ion-input>
+                 </ion-col>
+                 <ion-col size="12">
+                   <ion-input label="Password" label-placement="floating" fill="outline" type="password" formControlName="password"></ion-input>
+                 </ion-col>
+               </ion-row>
+             </form>
+             <ion-row>
+              <ion-col size="6" class="links">
+                <a href="">Acceso de funcionario</a>
+              </ion-col>
+              <ion-col size="6" class="links">
+                <a href="">Esqueceu senha</a>
+              </ion-col>
+             </ion-row>
+             <ion-row>
+               <ion-col size="12">
+                 <ion-button expand="full" shape="round" color="light" (click)="senha()">Login</ion-button>
+               </ion-col>
+             </ion-row>
+           </ion-card-content>
+         </ion-card>
+       </ion-col>
+     </ion-row>
+  </div>
+</ion-content>
