@@ -1,0 +1,87 @@
+
+<div id="toastSuccess" style="display:none;position:fixed;top:32px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#b80000 70%,#7a0000 100%);color:#fff;padding:18px 38px;border-radius:18px;box-shadow:0 4px 24px rgba(0,0,0,0.18);font-size:1.1rem;font-weight:600;z-index:9999;opacity:0;pointer-events:none;transition:opacity 0.5s,transform 0.5s;">Funcionário cadastrado com sucesso!</div>
+  <header class="header">
+    <div class="logo-area">
+      <img src="https://i.imgur.com/1Q9Z1Zm.png" alt="Logo" class="logo">
+      <span class="header-title">PDC</span>
+    </div>
+    <button class="login-btn" onclick="window.location.href='login.html'">LOGIN</button>
+  </header>
+  <main class="main-content">
+    <div class="background-img"></div>
+    <div class="empresa-card">
+      <h1>EMPRESA</h1>
+      <div class="empresa-actions">
+        <button class="action-btn" id="openFuncionario">Cadastrar Funcionário</button>
+      </div>
+    </div>
+  </main>
+  <!-- Modal Funcionário -->
+  <div class="modal" id="modalFuncionario">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalFuncionario')">&times;</span>
+      <h2>Cadastrar Funcionário</h2>
+      <form id="formFuncionario" autocomplete="off">
+        <input type="text" name="nome" placeholder="Nome" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="senha" placeholder="Senha" required>
+        <input type="password" name="confirmarSenha" placeholder="Confirmar Senha" required>
+        <button type="submit" class="submit-btn">Cadastrar</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    document.getElementById('openFuncionario').onclick = () => {
+      openModal('modalFuncionario');
+    };
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal(modal.id);
+      });
+    });
+    document.getElementById('formFuncionario').onsubmit = async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        nome: form.nome.value,
+        email: form.email.value,
+        senha: form.senha.value,
+        confirmarSenha: form.confirmarSenha.value
+      };
+      if (data.senha !== data.confirmarSenha) {
+        alert('As senhas não coincidem!');
+        return;
+      }
+      try {
+        const res = await fetch('http://localhost:3000/api/funcionario', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          showToastSuccess();
+          form.reset();
+          closeModal('modalFuncionario');
+          setTimeout(() => { window.location.href = 'painel_funcionario.html'; }, 1800);
+        } else {
+          const err = await res.json();
+          alert('Erro: ' + (err.message || 'Não foi possível cadastrar.'));
+        }
+      } catch (err) {
+        alert('Erro de conexão com o servidor.');
+      }
+    };
+    function showToastSuccess() {
+      const toast = document.getElementById('toastSuccess');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.opacity = '1'; toast.style.transform = 'translateX(-50%) scale(1.05)'; }, 10);
+      setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(-50%) scale(0.98)'; }, 1700);
+      setTimeout(() => { toast.style.display = 'none'; }, 2200);
+    }
+  </script>
