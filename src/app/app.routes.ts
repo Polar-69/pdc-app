@@ -45,6 +45,14 @@ export const routes: Routes = [
     path: 'painel-funcionario',
     loadComponent: () => import('./page/painel-funcionario/painel-funcionario.page').then( m => m.PainelFuncionarioPage)
   },
+  {
+    path: 'login-funcionario',
+    loadComponent: () => import('./page/login-funcionario/login-funcionario.page').then( m => m.LoginFuncionarioPage)
+  },
+  {
+    path: 'esqueceu-senha',
+    loadComponent: () => import('./page/esqueceu-senha/esqueceu-senha.page').then( m => m.EsqueceuSenhaPage)
+  },
 
 
 ];
