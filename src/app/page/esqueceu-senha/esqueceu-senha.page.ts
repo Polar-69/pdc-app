@@ -1,20 +1,45 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonRow, IonCol, IonButton, IonText, IonList, IonItem, IonIcon, IonCard, IonCardHeader, IonCardContent, IonInput } from '@ionic/angular/standalone';
+import { HeaderAuthComponent } from 'src/app/component/header-auth/header-auth.component';
+import { addIcons } from 'ionicons';
+import { eye, eyeOff } from 'ionicons/icons';
+import { ToastService } from 'src/app/service/toast/toast.service';
+import { AuthService } from 'src/app/service/auth/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-esqueceu-senha',
   templateUrl: './esqueceu-senha.page.html',
   styleUrls: ['./esqueceu-senha.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [IonCardContent, IonCardHeader, IonCard, IonIcon, IonItem, IonList, IonText, IonButton, IonInput, IonCol, IonRow, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, ReactiveFormsModule, HeaderAuthComponent]
 })
 export class EsqueceuSenhaPage implements OnInit {
-
-  constructor() { }
+  form: FormGroup;
+  password: string = '';
+  repeatPassword: string = '';
+  passShow: boolean = false;
+  repeatPassShow: boolean = false;
+  constructor(
+    private fb: FormBuilder,
+    private toastService: ToastService,
+    private authService: AuthService,
+    private router: Router,
+  ) {
+    addIcons({eye, eyeOff})
+    this.form = fb.group({
+      'email': ['', Validators.required],
+      'cpf':['', [Validators.required, Validators.minLength(11)]]
+    })
+   }
 
   ngOnInit() {
+  }
+
+  senha() {
+   
   }
 
 }

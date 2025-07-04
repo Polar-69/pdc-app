@@ -1,0 +1,65 @@
+ion-content {
+  --background: url('../../../assets/wall-home.jpg') no-repeat center center / cover fixed; /* Aplica a imagem de fundo fixa */
+  display: flex; /* Habilita o Flexbox para centralizar o conteúdo */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Centraliza verticalmente */
+  min-height: 100%; /* Garante que o ion-content ocupe toda a altura da tela */
+  z-index: -2;
+}
+
+ion-card{
+ background: linear-gradient(to right, #C70303,#660000);
+ color: #fff;
+ border-radius: 25px;
+  ion-card-header{
+    color: #fff;
+    text-align: center;
+    ion-title{
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+  }
+}
+
+ion-icon{
+  color: #660000;
+}
+
+.sc-ion-input-md-h{
+  --highlight-color: #ffffff;
+  --highlight-color-focused: #FFFFFF;
+  --highlight-color-hover: #FFFFFF;
+}
+ion-input {
+  --background: rgba(255,255,255,0.15);
+  --border-radius: 16px;
+  --border-width: 2px;
+  --border-color: #fff;
+  --color: #fff;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --placeholder-color: #fff;
+  --placeholder-opacity: 0.7;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.08);
+}
+
+ion-input.ion-focused {
+  --border-color: #FFD700;
+  --background: rgba(255,255,255,0.25);
+  --color: #FFD700;
+}
+
+ion-label {
+  color: #fff !important;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.links {
+  display: flex;
+  justify-content: center;
+}
+a {
+  font-size: large;
+  cursor: pointer;
+}

@@ -1,6 +1,6 @@
 <app-header-auth></app-header-auth>
 <ion-content [fullscreen]="true">
-  <div class="ion-hide-lg-down">
+    <div class="ion-hide-lg-down">
       <ion-row class="ion-justify-content-center">
         <ion-col size="6">
           <ion-card>
@@ -14,22 +14,22 @@
                     <ion-input label="Nome" label-placement="floating" fill="outline" formControlName="name"></ion-input>
                   </ion-col>
                   <ion-col size="6">
-                    <ion-input label="Sobrenome" label-placement="floating" fill="outline" formControlName="lastname"></ion-input>
+                    <ion-input label="SobreNome" label-placement="floating" fill="outline" formControlName="lastname"></ion-input>
                   </ion-col>
                   <ion-col size="12">
-                    <ion-input label="Email" label-placement="floating" fill="outline" type="email"></ion-input>
+                    <ion-input label="email" label-placement="floating" fill="outline" type="email" formControlName="email"></ion-input>
                   </ion-col>
                   <ion-col size="12">
-                    <ion-input label="Telefone" label-placement="floating" fill="outline" ></ion-input>
+                    <ion-input label="phone" label-placement="floating" fill="outline" type="email" formControlName="phone"></ion-input>
+                  </ion-col>
+                   <ion-col size="12">
+                    <ion-input label="cpf" label-placement="floating" fill="outline" type="email" formControlName="cpf"></ion-input>
                   </ion-col>
                   <ion-col size="12">
                     <ion-input label="Senha" label-placement="floating" fill="outline" [type]="showPassword ? 'text' : 'password'" formControlName="password"></ion-input>
                       <ion-button fill="clear" (click)="showPassword = !showPassword" class="show-password-button">
                         <ion-icon [name]="showPassword ? 'eye' : 'eye-off'"></ion-icon>
                       </ion-button>
-                  </ion-col>
-                  <ion-col size="12">
-                    <ion-input label="Repetir Senha" label-placement="floating" fill="outline" type="password"></ion-input>
                   </ion-col>
                 </ion-row>
               </form>
@@ -42,7 +42,7 @@
           </ion-card>
         </ion-col>
       </ion-row>
-  </div>
+    </div>
     <div class="ion-hide-lg-up">
       <ion-row class="ion-justify-content-center">
         <ion-col size="12">
@@ -85,5 +85,5 @@
           </ion-card>
         </ion-col>
       </ion-row>
-  </div>
+    </div>
 </ion-content>
