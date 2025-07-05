@@ -1,0 +1,451 @@
+
+  <header class="header">
+    <div class="logo-area">
+      <img src="https://i.imgur.com/1Q9Z1Zm.png" alt="Logo" class="logo">
+      <span class="header-title">PDC</span>
+    </div>
+    <button (click)="goToPainel()" class="voltar-btn">Voltar</button>
+  </header>
+
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span>Total de Produtos:</span>
+        <span class="stat-value" id="totalProdutos">0</span>
+      </div>
+      <div class="stat-item">
+        <span>Produtos Ativos:</span>
+        <span class="stat-value" id="produtosAtivos">0</span>
+      </div>
+      <div class="stat-item">
+        <span>Produtos em Promoção:</span>
+        <span class="stat-value" id="produtosPromocao">0</span>
+      </div>
+      <div class="stat-item">
+        <span>Edições Realizadas:</span>
+        <span class="stat-value" id="totalEdicoes">0</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-filters">
+        <input type="text" class="search-box" placeholder="Pesquisar produtos..." id="searchInput">
+        <select class="filter-select" id="categoriaFilter">
+          <option value="">Todas as Categorias</option>
+          <option value="1">Espetinhos de Carne</option>
+          <option value="2">Queijos</option>
+          <option value="3">Vegetais</option>
+          <option value="4">Jantinhas</option>
+        </select>
+        <select class="filter-select" id="statusFilter">
+          <option value="">Todos os Status</option>
+          <option value="1">Ativo</option>
+          <option value="0">Inativo</option>
+        </select>
+      </div>
+      <button class="add-btn" onclick="abrirModalAdicionar()">+ Adicionar Produto</button>
+    </div>
+
+    <div class="bulk-actions" id="bulkActions">
+      <span id="selectedCount">0 produtos selecionados</span>
+      <button class="bulk-btn" onclick="ativarSelecionados()">Ativar</button>
+      <button class="bulk-btn" onclick="desativarSelecionados()">Desativar</button>
+      <button class="bulk-btn danger" onclick="excluirSelecionados()">Excluir</button>
+      <button class="bulk-btn" onclick="limparSelecao()">Limpar Seleção</button>
+    </div>
+
+    <div class="table-container">
+      <div class="loading" id="loading">Carregando produtos...</div>
+      <table class="table" id="produtosTable" style="display: none;">
+        <thead>
+          <tr>
+            <th style="width: 50px;">
+              <div class="checkbox-container">
+                <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+              </div>
+            </th>
+            <th style="width: 80px;">Imagem</th>
+            <th style="width: 200px;">Nome</th>
+            <th style="width: 100px;">Valor</th>
+            <th style="width: 150px;">Categoria</th>
+            <th style="width: 200px;">Descrição</th>
+            <th style="width: 120px;">Promoção</th>
+            <th style="width: 100px;">Status</th>
+            <th style="width: 180px;">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="produtosTableBody">
+          <!-- Dados serão inseridos aqui -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" id="pagination">
+      <!-- Paginação será inserida aqui -->
+    </div>
+  </div>
+
+  <!-- Modal de Edição/Adição -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3 id="modalTitle">Editar Produto</h3>
+      <form id="produtoForm">
+        <input type="hidden" id="produtoId">
+        
+        <div class="form-group">
+          <label for="nomeProd">Nome do Produto *</label>
+          <input type="text" id="nomeProd" required>
+        </div>
+
+        <div class="form-group">
+          <label for="valorProd">Valor (R$) *</label>
+          <input type="number" step="0.01" id="valorProd" required>
+        </div>
+
+        <div class="form-group">
+          <label for="descricaoProd">Descrição</label>
+          <textarea id="descricaoProd" placeholder="Descrição do produto..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="categoria">Categoria *</label>
+          <select id="categoria" required>
+            <option value="">Selecione uma categoria</option>
+            <option value="1">Espetinhos de Carne</option>
+            <option value="2">Queijos</option>
+            <option value="3">Vegetais</option>
+            <option value="4">Jantinhas</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="promoDia">Dia da Promoção</label>
+          <select id="promoDia">
+            <option value="0">Sem promoção</option>
+            <option value="1">Segunda-feira</option>
+            <option value="2">Terça-feira</option>
+            <option value="3">Quarta-feira</option>
+            <option value="4">Quinta-feira</option>
+            <option value="5">Sexta-feira</option>
+            <option value="6">Sábado</option>
+            <option value="7">Domingo</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="imagem">URL da Imagem</label>
+          <input type="url" id="imagem" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label for="ativo">Status</label>
+          <select id="ativo">
+            <option value="1">Ativo</option>
+            <option value="0">Inativo</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="modal-btn secondary" onclick="fecharModal()">Cancelar</button>
+          <button type="submit" class="modal-btn primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // Sistema de gerenciamento de produtos com quantidade ilimitada de edições
+    class ProdutoManager {
+      constructor() {
+        this.produtos = [];
+        this.produtosFiltrados = [];
+        this.produtosSelecionados = new Set();
+        this.totalEdicoes = 0;
+        this.currentPage = 1;
+        this.itemsPerPage = 10;
+        this.searchTimeout = null;
+        this.modoEdicao = false;
+        
+        this.initializeData();
+        this.bindEvents();
+      }
+
+      initializeData() {
+        // Dados iniciais expandidos
+        this.produtos = [
+          {
+            idProduto: 1,
+            nomeProd: 'Espetinho de Carne Bovina',
+            valorProd: 8.00,
+            descricaoProd: 'Carne bovina temperada no espeto',
+            categoria: 1,
+            ativo: 1,
+            promoDia: 1,
+            imagem: 'https://via.placeholder.com/50x50?text=Carne',
+            historico: []
+          },
+          {
+            idProduto: 2,
+            nomeProd: 'Espetinho de Frango',
+            valorProd: 7.00,
+            descricaoProd: 'Frango marinado com tempero especial',
+            categoria: 1,
+            ativo: 1,
+            promoDia: 3,
+            imagem: 'https://via.placeholder.com/50x50?text=Frango',
+            historico: []
+          },
+          {
+            idProduto: 3,
+            nomeProd: 'Espetinho de Linguiça',
+            valorProd: 6.50,
+            descricaoProd: 'Linguiça toscana no espeto',
+            categoria: 1,
+            ativo: 1,
+            promoDia: 0,
+            imagem: 'https://via.placeholder.com/50x50?text=Linguiça',
+            historico: []
+          },
+          {
+            idProduto: 4,
+            nomeProd: 'Espetinho de Queijo Coalho',
+            valorProd: 6.00,
+            descricaoProd: 'Queijo coalho assado com orégano',
+            categoria: 2,
+            ativo: 1,
+            promoDia: 2,
+            imagem: 'https://via.placeholder.com/50x50?text=Queijo',
+            historico: []
+          },
+          {
+            idProduto: 5,
+            nomeProd: 'Espetinho de Vegetais',
+            valorProd: 5.50,
+            descricaoProd: 'Legumes variados grelhados',
+            categoria: 3,
+            ativo: 1,
+            promoDia: 4,
+            imagem: 'https://via.placeholder.com/50x50?text=Vegetal',
+            historico: []
+          },
+          {
+            idProduto: 6,
+            nomeProd: 'Jantinha com Espetinho de Carne',
+            valorProd: 15.00,
+            descricaoProd: 'Arroz, feijão tropeiro, mandioca e espetinho de carne',
+            categoria: 4,
+            ativo: 1,
+            promoDia: 6,
+            imagem: 'https://via.placeholder.com/50x50?text=Jantinha',
+            historico: []
+          }
+        ];
+        
+        this.produtosFiltrados = [...this.produtos];
+        this.updateStats();
+      }
+
+      bindEvents() {
+        // Pesquisa com debounce
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          clearTimeout(this.searchTimeout);
+          this.searchTimeout = setTimeout(() => {
+            this.filtrarProdutos();
+          }, 300);
+        });
+
+        // Filtros
+        document.getElementById('categoriaFilter').addEventListener('change', () => {
+          this.filtrarProdutos();
+        });
+
+        document.getElementById('statusFilter').addEventListener('change', () => {
+          this.filtrarProdutos();
+        });
+
+        // Modal events
+        document.getElementById('modalBg').addEventListener('click', (e) => {
+          if (e.target === document.getElementById('modalBg')) {
+            this.fecharModal();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && document.getElementById('modalBg').classList.contains('active')) {
+            this.fecharModal();
+          }
+        });
+
+        // Form submit
+        document.getElementById('produtoForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          this.salvarProduto();
+        });
+      }
+
+      filtrarProdutos() {
+        const termo = document.getElementById('searchInput').value.toLowerCase().trim();
+        const categoriaFiltro = document.getElementById('categoriaFilter').value;
+        const statusFiltro = document.getElementById('statusFilter').value;
+
+        this.produtosFiltrados = this.produtos.filter(produto => {
+          const matchTermo = !termo || 
+            produto.nomeProd.toLowerCase().includes(termo) ||
+            produto.descricaoProd.toLowerCase().includes(termo) ||
+            this.categorias[produto.categoria].toLowerCase().includes(termo);
+
+          const matchCategoria = !categoriaFiltro || produto.categoria == categoriaFiltro;
+          const matchStatus = statusFiltro === '' || produto.ativo == statusFiltro;
+
+          return matchTermo && matchCategoria && matchStatus;
+        });
+
+        this.currentPage = 1;
+        this.renderizarTabela();
+        this.renderizarPaginacao();
+      }
+
+      get categorias() {
+        return {
+          1: 'Espetinhos de Carne',
+          2: 'Queijos',
+          3: 'Vegetais',
+          4: 'Jantinhas'
+        };
+      }
+
+      updateStats() {
+        const totalProdutos = this.produtos.length;
+        const produtosAtivos = this.produtos.filter(p => p.ativo === 1).length;
+        const produtosPromocao = this.produtos.filter(p => p.promoDia !== 0).length;
+        const totalEdicoes = this.totalEdicoes;
+
+        document.getElementById('totalProdutos').textContent = totalProdutos;
+        document.getElementById('produtosAtivos').textContent = produtosAtivos;
+        document.getElementById('produtosPromocao').textContent = produtosPromocao;
+        document.getElementById('totalEdicoes').textContent = totalEdicoes;
+      }
+
+      renderizarTabela() {
+        const tableBody = document.getElementById('produtosTableBody');
+        tableBody.innerHTML = '';
+
+        this.produtosFiltrados.forEach((produto, index) => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>
+              <div class="checkbox-container">
+                <input type="checkbox" class="produto-checkbox" data-index="${index}">
+              </div>
+            </td>
+            <td><img src="${produto.imagem}" alt="Imagem do Produto" class="produto-img"></td>
+            <td>${produto.nomeProd}</td>
+            <td>${produto.valorProd.toFixed(2)}</td>
+            <td>${this.categorias[produto.categoria]}</td>
+            <td>${produto.descricaoProd}</td>
+            <td>${this.promoDiaToString(produto.promoDia)}</td>
+            <td><span class="status-badge ${produto.ativo === 1 ? 'status-ativo' : 'status-inativo'}">${produto.ativo === 1 ? 'Ativo' : 'Inativo'}</span></td>
+            <td>
+              <div class="action-buttons">
+                <button class="btn-edit" onclick="editarProduto(${produto.idProduto})">Editar</button>
+                <button class="btn-delete" onclick="excluirProduto(${produto.idProduto})">Excluir</button>
+                <button class="btn-duplicate" onclick="duplicarProduto(${produto.idProduto})">Duplicar</button>
+              </div>
+            </td>
+          `;
+          tableBody.appendChild(row);
+        });
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('produtosTable').style.display = 'table';
+      }
+
+      renderizarPaginacao() {
+        const totalPages = Math.ceil(this.produtosFiltrados.length / this.itemsPerPage);
+        const paginationContainer = document.getElementById('pagination');
+        paginationContainer.innerHTML = '';
+
+        for (let i = 1; i <= totalPages; i++) {
+          const button = document.createElement('button');
+          button.textContent = i;
+          button.classList.add('pagination-btn');
+          button.onclick = () => {
+            this.currentPage = i;
+            this.renderizarTabela();
+          };
+          paginationContainer.appendChild(button);
+        }
+      }
+
+      salvarProduto() {
+        const form = document.getElementById('produtoForm');
+        const produto = {
+          idProduto: form.elements.produtoId.value,
+          nomeProd: form.elements.nomeProd.value,
+          valorProd: parseFloat(form.elements.valorProd.value),
+          descricaoProd: form.elements.descricaoProd.value,
+          categoria: parseInt(form.elements.categoria.value),
+          ativo: parseInt(form.elements.ativo.value),
+          promoDia: parseInt(form.elements.promoDia.value),
+          imagem: form.elements.imagem.value
+        };
+
+        if (this.modoEdicao) {
+          this.atualizarProduto(produto);
+        } else {
+          this.adicionarProduto(produto);
+        }
+      }
+
+      atualizarProduto(produto) {
+        const index = this.produtos.findIndex(p => p.idProduto === produto.idProduto);
+        if (index !== -1) {
+          this.produtos[index] = produto;
+          this.produtosFiltrados = [...this.produtos];
+          this.renderizarTabela();
+          this.renderizarPaginacao();
+          this.modoEdicao = false;
+        }
+      }
+
+      adicionarProduto(produto) {
+        produto.idProduto = this.produtos.length + 1;
+        this.produtos.push(produto);
+        this.produtosFiltrados = [...this.produtos];
+        this.renderizarTabela();
+        this.renderizarPaginacao();
+        this.modoEdicao = false;
+      }
+
+      excluirProduto(idProduto) {
+        this.produtos = this.produtos.filter(p => p.idProduto !== idProduto);
+        this.produtosFiltrados = [...this.produtos];
+        this.renderizarTabela();
+        this.renderizarPaginacao();
+      }
+
+      duplicarProduto(idProduto) {
+        const produto = this.produtos.find(p => p.idProduto === idProduto);
+        if (produto) {
+          const novoProduto = { ...produto };
+          novoProduto.idProduto = this.produtos.length + 1;
+          this.produtos.push(novoProduto);
+          this.produtosFiltrados = [...this.produtos];
+          this.renderizarTabela();
+          this.renderizarPaginacao();
+          this.modoEdicao = true;
+        }
+      }
+
+      fecharModal() {
+        document.getElementById('modalBg').classList.remove('active');
+        this.modoEdicao = false;
+      }
+    }
+
+    // Instanciar ProdutoManager ao carregar a página
+    window.produtoManager = new ProdutoManager();
+  </script>
