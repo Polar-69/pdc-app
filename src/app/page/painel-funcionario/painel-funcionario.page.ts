@@ -6,6 +6,7 @@ import { addIcons } from 'ionicons';
 import { logOutOutline } from 'ionicons/icons';
 import { Router } from '@angular/router';
 
+
 @Component({
   selector: 'app-painel-funcionario',
   templateUrl: './painel-funcionario.page.html',
@@ -15,15 +16,9 @@ import { Router } from '@angular/router';
 })
 export class PainelFuncionarioPage implements OnInit {
 
-  constructor(
-    private router: Router,
-  ) {
-    addIcons({logOutOutline});
-   }
+  constructor() { }
 
   ngOnInit() {
   }
-  goToHome() {
-    this.router.navigateByUrl('/home');
-  }
+
 }

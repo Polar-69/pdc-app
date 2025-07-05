@@ -55,7 +55,11 @@ export const routes: Routes = [
   {
     path: 'esqueceu-senha',
     loadComponent: () => import('./page/esqueceu-senha/esqueceu-senha.page').then( m => m.EsqueceuSenhaPage)
+  },  {
+    path: 'estoque',
+    loadComponent: () => import('./page/estoque/estoque.page').then( m => m.EstoquePage)
   },
+
 
 
 ];
