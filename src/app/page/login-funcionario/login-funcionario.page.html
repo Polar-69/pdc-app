@@ -1,14 +1,14 @@
 <ion-content>
   <ion-card class="ioncont" >
-     <form class="login-card" id="loginForm">
+    <form class="login-card" id="loginForm" [formGroup]="form">
     <h1>Login Funcionário</h1>
     <div class="error-msg" id="errorMsg"></div>
     <label for="email">Email</label>
-    <input type="email" id="email" required autocomplete="username">
+    <input type="email" id="email" formControlName="email" autocomplete="username">
     <label for="senha">Senha</label>
-    <input type="password" id="senha" required autocomplete="current-password">
+    <input type="password" id="senha" formControlName="senha" required autocomplete="current-password">
     <a (click)="goToEsqSen()" class="esqueci-senha">Esqueci minha senha</a>
-    <button type="submit" class="login-btn">Entrar</button>
+    <button (click)="login()" type="submit" class="login-btn">Entrar</button>
   </form>
   </ion-card>
   <script>

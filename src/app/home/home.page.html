@@ -8,10 +8,9 @@
       <ion-row>
         <ion-col size="4" class="ofer" *ngFor="let item of products">
           <ion-card class="card-oferta">
-            <ion-card-header>
+            <ion-card-header class="card-header-offer">
 
-              <img src="{{ item.imagen }}">
-
+              <img class="img-offer" src="{{ item.imagem }}">
               <ion-card-title>{{ item.nomeProd}}</ion-card-title>
             </ion-card-header>
             <ion-card-content>
