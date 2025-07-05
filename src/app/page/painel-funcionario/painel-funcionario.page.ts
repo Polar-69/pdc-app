@@ -16,9 +16,19 @@ import { Router } from '@angular/router';
 })
 export class PainelFuncionarioPage implements OnInit {
 
-  constructor() { }
+  constructor(
+    private router: Router,
+  ) {
+      addIcons({logOutOutline}); }
 
   ngOnInit() {
   }
 
+  goToEstoque() {
+    this.router.navigateByUrl('estoque');
+  }
+
+  goToHome() {
+    this.router.navigateByUrl('home');
+  }
 }
