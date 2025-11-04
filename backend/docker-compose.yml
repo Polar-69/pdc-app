@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: pdc_backend1
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=host.docker.internal
+      - DB_PORT=3006
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=pdc
+      - JWT_SECRET=your_jwt_secret_key_here
+      - JWT_EXPIRES_IN=24h
+      - EMAIL_USER=churrasquinhoteste@gmail.com
+      - EMAIL_PASS=ninfbnvpmxewsieu
+      - FRONTEND_URL=http://localhost:4100
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - app-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  app-network:
+    driver: bridge 
