@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonRow, IonCard, IonCardHeader, IonCardTitle, IonCol, IonCardContent, IonImg, IonText, IonIcon, IonButton, IonInput, IonItem, IonLabel, IonRadio, IonRadioGroup } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonRow, IonCard, IonCardHeader, IonCardTitle, IonCol, IonCardContent, IonImg, IonText, IonIcon, IonButton, IonInput, IonItem, IonLabel, IonRadio, IonRadioGroup, IonTextarea } from '@ionic/angular/standalone';
 import { HeaderComponent } from 'src/app/component/header/header.component';
 import { FooterComponent } from 'src/app/component/footer/footer.component';
 import { Router } from '@angular/router';
@@ -11,13 +11,15 @@ import { Router } from '@angular/router';
   templateUrl: './forma-pag.page.html',
   styleUrls: ['./forma-pag.page.scss'],
   standalone: true,
-  imports: [IonRadioGroup, IonRadio, IonLabel, IonInput, IonButton, IonIcon, IonText, IonImg, IonCardContent, IonCol, IonCardTitle, IonCardHeader, IonCard, IonRow, IonContent, IonHeader, IonTitle, IonToolbar, IonItem, HeaderComponent, FooterComponent, CommonModule, FormsModule]
+  imports: [IonTextarea, IonRadioGroup, IonRadio, IonLabel, IonInput, IonButton, IonIcon, IonText, IonImg, IonCardContent, IonCol, IonCardTitle, IonCardHeader, IonCard, IonRow, IonContent, IonHeader, IonTitle, IonToolbar, IonItem, HeaderComponent, FooterComponent, CommonModule, FormsModule]
 })
 export class FormaPagPage implements OnInit {
 
   selectedPag: string | undefined;
   displaySelectedPag: string = '';
   cart: any[] = [];
+  pixCode: string = '00020126580014BR.GOV.BCB.PIX0136chavepix@exemplo.com...';
+  pixQrUrl: string = 'assets/qr-pix.png';
 
   constructor(
     private router: Router,

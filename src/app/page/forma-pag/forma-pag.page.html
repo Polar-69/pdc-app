@@ -25,6 +25,29 @@
                         <ion-radio slot="start" value="debito"></ion-radio>
                       </ion-item>
                     </ion-radio-group>
+                    <!-- Sección PIX -->
+<ng-container *ngIf="selectedPag === 'pix'">
+  <ion-card class="ion-margin-top">
+    <ion-card-header>
+      <ion-card-title>Pagamento via PIX</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Escaneie o QR Code abaixo ou copie o código PIX:</p>
+
+      <!-- Imagen QR -->
+      <img alt="QR Code PIX" style="width: 200px; margin: auto;" />
+
+      <!-- Código PIX -->
+      <ion-textarea
+        readonly
+        value="{{ pixCode }}"
+        autoGrow="true"
+        class="ion-margin-top"
+      ></ion-textarea>
+    </ion-card-content>
+  </ion-card>
+</ng-container>
+
                 </ion-col>
               </ion-row>
               <ion-row>
