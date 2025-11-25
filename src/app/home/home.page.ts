@@ -48,8 +48,10 @@ export class HomePage implements OnInit {
 
     if (existingProduct) {
       existingProduct.quantity += 1;
+      this.toastService.presentToast('Produto adicionado ao carrinho', 'bottom', 'success');
     } else {
       currentCart.push({ ...product, quantity: 1 });
+      this.toastService.presentToast('Produto adicionado ao carrinho', 'bottom', 'success');
     }
     localStorage.setItem('cart', JSON.stringify(currentCart));
   }

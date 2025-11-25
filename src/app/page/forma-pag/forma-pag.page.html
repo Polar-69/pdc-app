@@ -27,7 +27,7 @@
                     </ion-radio-group>
                     <!-- Sección PIX -->
                     <ng-container *ngIf="selectedPag === 'pix'">
-                      <ion-card>
+                      <ion-card class="pix_payments">
                         <ion-card-header>
                           <ion-card-title>Pagamento via PIX</ion-card-title>
                         </ion-card-header>
@@ -35,15 +35,10 @@
                           <p>Escaneie o QR Code abaixo ou copie o código PIX:</p>
 
                           <!-- Código QR -->
-                          <qrcode [qrdata]="qrdata" [width]="256" [errorCorrectionLevel]="'M'"></qrcode>
+                          <qrcode [qrdata]="qrdata" [width]="156" [errorCorrectionLevel]="'M'"></qrcode>
 
                           <!-- Código textual -->
-                          <ion-textarea
-                            readonly
-                            [value]="pixCode"
-                            autoGrow="true"
-                            class="ion-margin-top"
-                          ></ion-textarea>
+
                         </ion-card-content>
                       </ion-card>
                     </ng-container>
