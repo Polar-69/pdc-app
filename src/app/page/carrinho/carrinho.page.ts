@@ -40,7 +40,6 @@ export class CarrinhoPage implements OnInit {
     this.calculateTotal();
   }
   ngOnInit() {
-    //this.cart = JSON.parse(localStorage.getItem('cart') || '[]');
     this.loadCart();
     this.calculateSubtotal();
     this.calculateTotal();
