@@ -30,7 +30,6 @@ export class EsqueceuSenhaPage implements OnInit {
     this.form = fb.group({
       'email': [null, Validators.required],
       'cpf':[null, [Validators.required, Validators.minLength(11)]],
-      'tipo': [null, Validators.required],
     })
    }
 

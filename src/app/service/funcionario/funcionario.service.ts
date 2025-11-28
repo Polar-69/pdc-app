@@ -22,7 +22,6 @@ export class FuncionarioService {
     const body = {
       email: data.email,
       cpf: data.cpf,
-      tipo: data.tipo && data.tipo.trim() !== '' ? data.tipo : 'cliente',
     };
     console.log('Enviando dados para lembrar senha:', body);
 

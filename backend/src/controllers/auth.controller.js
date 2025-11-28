@@ -294,30 +294,34 @@ exports.cadastrarFuncionario = async (req, res) => {
 // Redefinição simples de senha (sem token)
 exports.redefinirSenhaSimples = async (req, res) => {
   try {
-    const { email, cpf, tipo } = req.body;
+    const { email, cpf } = req.body;
 
-    if (!email || !cpf || !tipo) {
-      return res.status(400).json({ message: 'Email, CPF e tipo são obrigatórios' });
-    }
-
-    if (!['cliente', 'funcionario'].includes(tipo)) {
-      return res.status(400).json({ message: 'Tipo deve ser "cliente" ou "funcionario"' });
+    if (!email || !cpf) {
+      return res.status(400).json({ message: 'Email e CPF são obrigatórios' });
     }
 
     let usuario;
+    let tipo;
 
-    // Buscar usuário pelo email e CPF
-    if (tipo === 'cliente') {
-      usuario = await Cliente.findOne({ 
-        where: { 
-          email: email,
-          cpf: cpf
-        } 
-      });
+    // Primeiro tentar buscar como cliente (com email e CPF)
+    usuario = await Cliente.findOne({ 
+      where: { 
+        email: email,
+        cpf: cpf
+      } 
+    });
+
+    if (usuario) {
+      tipo = 'cliente';
     } else {
+      // Se não encontrou como cliente, tentar buscar como funcionário (com email)
       usuario = await Funcionario.findOne({ 
         where: { email: email } 
       });
+      
+      if (usuario) {
+        tipo = 'funcionario';
+      }
     }
 
     if (!usuario) {
