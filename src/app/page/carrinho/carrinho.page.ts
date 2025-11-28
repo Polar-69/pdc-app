@@ -26,6 +26,7 @@ export class CarrinhoPage implements OnInit {
   delivery: number = 0;
   total: number = 0;
   cart: Product[] = [];
+  btnNextDisabled: boolean = false;
   constructor(
     private router: Router,
     private cartService: CartService,
@@ -40,7 +41,6 @@ export class CarrinhoPage implements OnInit {
     this.calculateTotal();
   }
   ngOnInit() {
-    //this.cart = JSON.parse(localStorage.getItem('cart') || '[]');
     this.loadCart();
     this.calculateSubtotal();
     this.calculateTotal();
@@ -49,7 +49,11 @@ export class CarrinhoPage implements OnInit {
 
  loadCart() {
   this.cart = JSON.parse(localStorage.getItem('cart') || '[]');
-  console.log('Carrinho carregado:', this.cart);
+  if (this.cart.length > 0) {
+    this.btnNextDisabled = true;
+  } else {
+    this.btnNextDisabled = false;
+  }
 }
 
 increaseQuantity(item: Product) {
@@ -67,19 +71,20 @@ increaseQuantity(item: Product) {
 }
 
 decreaseQuantity(item: Product) {
-  let currentCart: Product[] = JSON.parse(localStorage.getItem('cart') || '[]');
-  let existingProduct = currentCart.find(product => product.idProduto === item.idProduto);
+  const currentCart: Product[] = JSON.parse(localStorage.getItem('cart') || '[]');
+  const productIndex = currentCart.findIndex(product => product.idProduto === item.idProduto);
 
-  if (existingProduct && existingProduct.quantity > 1) {
-    existingProduct.quantity -= 1;
+  if (productIndex !== -1) {
+    if (currentCart[productIndex].quantity > 1) {
+      currentCart[productIndex].quantity -= 1;
+    } else {
+      currentCart.splice(productIndex, 1);
+    }
     localStorage.setItem('cart', JSON.stringify(currentCart));
-  } else if (existingProduct) {
-    currentCart = currentCart.filter(product => product.idProduto !== item.idProduto);
-    localStorage.setItem('cart', JSON.stringify(currentCart));
+    this.loadCart();
+    this.calculateSubtotal();
+    this.calculateTotal();
   }
-  this.loadCart();
-  this.calculateSubtotal();
-  this.calculateTotal();
 }
 
   removeItems(){

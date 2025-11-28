@@ -31,7 +31,6 @@ export class CartService {
   const url = 'http://localhost:3000/api/pedidos';
   const body = summary;
 
-  console.log('Salvando pedido:', body);
 
   return this.http.post(url, body, {
     headers: {
@@ -48,5 +47,4 @@ export class CartService {
       this.cart = JSON.parse(cartData);
     }
   }
-
 }
