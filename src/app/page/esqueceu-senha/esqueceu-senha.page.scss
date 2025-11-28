@@ -5,18 +5,77 @@ ion-content {
   align-items: center; /* Centraliza verticalmente */
   min-height: 100%; /* Garante que o ion-content ocupe toda a altura da tela */
   z-index: -2;
+  padding: 1rem;
+  
+  @media (max-width: 576px) {
+    --background-attachment: scroll;
+    padding: 0.5rem;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
 }
 
 ion-card{
  background: linear-gradient(to right, #C70303,#660000);
  color: #fff;
  border-radius: 25px;
+ width: 100%;
+ max-width: 100%;
+ box-sizing: border-box;
+ 
+ @media (max-width: 1024px) {
+   border-radius: 20px;
+ }
+ 
+ @media (max-width: 768px) {
+   border-radius: 18px;
+ }
+ 
+ @media (max-width: 576px) {
+   border-radius: 15px;
+ }
+ 
   ion-card-header{
     color: #fff;
     text-align: center;
+    padding: 1.5rem 1rem;
+    
+    @media (max-width: 768px) {
+      padding: 1.2rem 0.8rem;
+    }
+    
+    @media (max-width: 576px) {
+      padding: 1rem 0.6rem;
+    }
+    
     ion-title{
       font-weight: 700;
       text-transform: uppercase;
+      font-size: 1.8rem;
+      
+      @media (max-width: 1024px) {
+        font-size: 1.6rem;
+      }
+      
+      @media (max-width: 768px) {
+        font-size: 1.4rem;
+      }
+      
+      @media (max-width: 576px) {
+        font-size: 1.2rem;
+      }
+    }
+  }
+  
+  ion-card-content {
+    padding: 1.5rem;
+    
+    @media (max-width: 768px) {
+      padding: 1.2rem;
+    }
+    
+    @media (max-width: 576px) {
+      padding: 1rem;
     }
   }
 }
@@ -42,6 +101,20 @@ ion-input {
   --placeholder-opacity: 0.7;
   font-size: 1.1rem;
   box-shadow: 0 2px 8px 0 rgba(0,0,0,0.08);
+  
+  @media (max-width: 768px) {
+    font-size: 1rem;
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --border-radius: 12px;
+  }
+  
+  @media (max-width: 576px) {
+    font-size: 0.9rem;
+    --padding-start: 10px;
+    --padding-end: 10px;
+    --border-radius: 10px;
+  }
 }
 
 ion-input.ion-focused {

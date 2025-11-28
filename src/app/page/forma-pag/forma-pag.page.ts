@@ -75,6 +75,14 @@ export class FormaPagPage implements OnInit {
     console.log('Seleção reiniciada.');
   }
 
+  /**
+   * Método para selecionar a forma de pagamento ao clicar no item
+   */
+  selectPagamento(value: string) {
+    this.selectedPag = value;
+    this.onPagChange();
+  }
+
   goToResumoComp(){
     this.router.navigateByUrl('resumo-comp');
   }

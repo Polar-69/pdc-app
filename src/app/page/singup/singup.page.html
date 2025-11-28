@@ -2,7 +2,7 @@
 <ion-content [fullscreen]="true">
     <div class="ion-hide-lg-down">
       <ion-row class="ion-justify-content-center">
-        <ion-col size="6">
+        <ion-col size="4">
           <ion-card>
             <ion-card-header>
               <ion-title>Cadastro</ion-title>
@@ -55,7 +55,6 @@
         </ion-col>
       </ion-row>
     </div>
-    <!-->
     <div class="ion-hide-lg-up">
       <ion-row class="ion-justify-content-center">
         <ion-col size="12">
@@ -64,7 +63,7 @@
               <ion-title>Cadastro</ion-title>
             </ion-card-header>
             <ion-card-content>
-             <form [formGroup]="form">
+              <form [formGroup]="form">
                 <ion-row>
                   <ion-col size="6">
                     <ion-input label="Nome" label-placement="floating" fill="outline" formControlName="name"></ion-input>
@@ -72,31 +71,43 @@
                   <ion-col size="6">
                     <ion-input label="SobreNome" label-placement="floating" fill="outline" formControlName="lastname"></ion-input>
                   </ion-col>
-                  <ion-col size="6">
-                    <ion-input label="email" label-placement="floating" fill="outline" type="email" formControlName="email"></ion-input>
+                  <ion-col size="12">
+                    <ion-input label="email" label-placement="floating" fill="outline" type="email" formControlName="email" formControlName="email"></ion-input>
                   </ion-col>
-                  <ion-col size="6">
-                    <ion-input label="phone" label-placement="floating" fill="outline" type="email" formControlName="phone"></ion-input>
+                    <ion-text class="text-error" color="ligth" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+                       <small *ngIf="form.get('email')?.errors?.['required']">Email é obrigatório.</small>
+                       <small *ngIf="form.get('email')?.errors?.['email']">Email invalido.</small>
+                    </ion-text>
+                  <ion-col size="12">
+                    <ion-input label="Telefone" label-placement="floating" fill="outline" formControlName="phone"></ion-input>
                   </ion-col>
-                   <ion-col size="6">
+                   <ion-col size="12">
                     <ion-input label="cpf" label-placement="floating" fill="outline" type="email" formControlName="cpf"></ion-input>
                   </ion-col>
-                  <ion-col size="6">
+                  <ion-col size="12">
                     <ion-input label="Senha" label-placement="floating" fill="outline" [type]="showPassword ? 'text' : 'password'" formControlName="password"></ion-input>
                       <ion-button fill="clear" (click)="showPassword = !showPassword" class="show-password-button">
                         <ion-icon [name]="showPassword ? 'eye' : 'eye-off'"></ion-icon>
                       </ion-button>
                   </ion-col>
+                   <ion-text class="text-error" color="ligth" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+                          <small *ngIf="form.get('password')?.errors?.['required']">Senha é obrigatória.</small>
+                          <small *ngIf="form.get('password')?.errors?.['minlength']">A senha deve ter pelo menos 6 caracteres.</small>
+                          <small *ngIf="form.get('password')?.errors?.['sinMayuscula']">A senha deve ter pelo menos 1 Maiuscula.</small>
+                    </ion-text>
+                  <ion-col size="12">
+                    <ion-input (ionBlur)="checkPassword()" label="Repetir Senha" label-placement="floating" fill="outline" type="password" formControlName="repeatPassword"></ion-input>
+                  </ion-col>
                 </ion-row>
               </form>
               <ion-row>
                 <ion-col size="12">
-                  <ion-button expand="full" shape="round" color="light" [disabled]="!form.valid" (click)="signup()">Cadastro</ion-button>
+                  <ion-button expand="full" shape="round" color="light" (click)="signup()">Cadastro</ion-button>
                 </ion-col>
               </ion-row>
             </ion-card-content>
           </ion-card>
         </ion-col>
       </ion-row>
-    </div>-->
+    </div>
 </ion-content>

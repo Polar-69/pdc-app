@@ -4,6 +4,12 @@ ion-content {
   background-position: center;
   background-attachment: fixed;
   z-index:  -1;
+  display: flex;
+  flex-direction: column;
+  
+  @media (max-width: 576px) {
+    background-attachment: scroll;
+  }
 }
 
 .card-main {
@@ -11,10 +17,41 @@ ion-content {
     backdrop-filter: blur(0.1rem);
     margin: 0;
     width: 70%;
-    height: 50rem;
+    min-height: 65rem;
+    height: auto;
+    max-height: 110rem;
     text-align: center;
     padding: 1rem;
+    padding-bottom: 12rem;
     border-radius: 0 15rem 15rem 0;
+    transition: height 0.3s ease-out;
+    
+    @media (max-width: 1024px) {
+        width: 85%;
+        min-height: 60rem;
+        border-radius: 0 12rem 12rem 0;
+    }
+    
+    @media (max-width: 768px) {
+        width: 90%;
+        min-height: 55rem;
+        border-radius: 0 10rem 10rem 0;
+        padding: 0.8rem;
+    }
+    
+    @media (max-width: 576px) {
+        width: 95%;
+        min-height: auto;
+        border-radius: 2rem;
+        padding: 0.6rem;
+        max-height: none;
+    }
+    
+    @media (max-width: 400px) {
+        width: 100%;
+        border-radius: 1.5rem;
+        padding: 0.5rem;
+    }
 }
 ion-card-title {
     font-size: 3.5rem;
@@ -23,6 +60,24 @@ ion-card-title {
     -webkit-text-stroke: 1px black;
     z-index: 2;
     text-align: center;
+    
+    @media (max-width: 1024px) {
+        font-size: 3rem;
+    }
+    
+    @media (max-width: 768px) {
+        font-size: 2.5rem;
+    }
+    
+    @media (max-width: 576px) {
+        font-size: 2rem;
+        -webkit-text-stroke: 0.8px black;
+    }
+    
+    @media (max-width: 400px) {
+        font-size: 1.5rem;
+        -webkit-text-stroke: 0.5px black;
+    }
 }
 ion-col {
   ion-card {
