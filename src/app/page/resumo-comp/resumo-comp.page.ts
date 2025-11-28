@@ -58,7 +58,7 @@ async generarPdf() {
   doc.rect(0, 0, 210, 20, 'F');
   doc.setFontSize(16);
   doc.setTextColor(255, 255, 255);
-  doc.text('Resumen del Pedido', 10, 14);
+  doc.text('Resumo do Pedido', 10, 14);
   doc.text('Data: ' + new Date().toLocaleDateString(), 160, 14);
 
   // Loja Info
@@ -165,8 +165,9 @@ private addLojaInfo(doc: jsPDF, startY: number): number {
   doc.setTextColor(100, 100, 100);
 
   const lojaInfo = [
-    `Loja: PDC Foods`,
-    `Endereço: Rua Exemplo, 123, Cidade, Estado`,
+    `Loja: PDC `,
+    `Endereço: Guará I QI 8 - Guará, Brasília - DF, 71010-095`,
+    `Telefone: xx xxxxxxxxx`,
     `CNPJ: 00.000.000/0001-00`
   ];
 
