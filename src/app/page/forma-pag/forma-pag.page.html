@@ -15,12 +15,12 @@
                       [(ngModel)]="selectedPag"
                       (ionChange)="onPagChange()"
                     >
-                      <ion-item>
+                      <ion-item (click)="selectPagamento('pix')">
                         <ion-label>Pix</ion-label>
                         <ion-radio slot="start" value="pix"></ion-radio>
                       </ion-item>
 
-                      <ion-item>
+                      <ion-item (click)="selectPagamento('debito')">
                         <ion-label>Débito</ion-label>
                         <ion-radio slot="start" value="debito"></ion-radio>
                       </ion-item>

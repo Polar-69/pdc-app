@@ -54,9 +54,6 @@ export class LoginPage implements OnInit {
       }
     });
   }
-  goToLogFunc(){
-    this.router.navigateByUrl('login-funcionario');
-  }
   goToEsqSen(){
     this.router.navigateByUrl('esqueceu-senha');
   }

@@ -10,23 +10,49 @@
           <ion-card>
             <ion-card-content>
               <ion-row class="card">
-                <ion-text class="card-text">Nome da loja: PDC</ion-text>
-                <ion-text class="card-text">Endereço: Guará I QI 8 - Guará, Brasília - DF, 71010-095</ion-text>
-                <ion-text class="card-text">Telefone: </ion-text>
+                  <ion-text class="card-text">Nome da loja: PDC</ion-text>
+                  <ion-text class="card-text">Endereço: Guará I QI 8 - Guará, Brasília - DF, 71010-095</ion-text>
+                  <ion-text class="card-text">Telefone: xx xxxxxxxxx</ion-text>
+              </ion-row>
+               <ion-row class="card">
+                <ion-text class="card-text">Nome do cliente:  {{user.nome}} {{user.sobrenome}} </ion-text>
+                <ion-text class="card-text">Telefone do cliente:  {{user.telefone}} </ion-text>
+                 <ion-text class="card-text">CPF do cliente:  {{user.cpf}}</ion-text>
               </ion-row>
               <ion-row class="card">
-                <ion-text class="card-text">Nome do cliente: {{user.nome}} {{user.sobrenome}} </ion-text>
-                <ion-text class="card-text">Telefone do cliente: {{user.telefone}} </ion-text>
-                <ion-text class="card-text">Doc do cliente: {{user.cpf}}</ion-text>
-              </ion-row>
-              <ion-row class="card">
-                <ion-text class="card-text">Produtos:</ion-text>
-                <ion-col size="12" *ngFor="let item of summary" class="card-col">
-                  <ion-text class="card-text">{{item.descricaoProd}}</ion-text>
-                  <ion-text class="card-text">{{item.quantity}}</ion-text>
-                  <ion-text class="card-text">R${{item.valorProd}}</ion-text>
-                  <ion-text class="card-text">R${{ (item.valorProd * item.quantity) | number:'1.2-2' }}</ion-text>
-                </ion-col>
+                <ion-text class="card-text card-title">Produtos:</ion-text>
+                
+                <!-- Cabeçalho da tabela -->
+                <ion-row class="products-header">
+                  <ion-col size="4" class="header-col">
+                    <ion-text class="header-text">Produto</ion-text>
+                  </ion-col>
+                  <ion-col size="2" class="header-col">
+                    <ion-text class="header-text">Qtd</ion-text>
+                  </ion-col>
+                  <ion-col size="3" class="header-col">
+                    <ion-text class="header-text">Valor Unit.</ion-text>
+                  </ion-col>
+                  <ion-col size="3" class="header-col">
+                    <ion-text class="header-text">Subtotal</ion-text>
+                  </ion-col>
+                </ion-row>
+                
+                <!-- Lista de produtos -->
+                <ion-row *ngFor="let item of summary" class="product-row">
+                  <ion-col size="4" class="product-col">
+                    <ion-text class="card-text product-name">{{item.nomeProd || item.descricaoProd}}</ion-text>
+                  </ion-col>
+                  <ion-col size="2" class="product-col">
+                    <ion-text class="card-text product-quantity">{{item.quantity}}</ion-text>
+                  </ion-col>
+                  <ion-col size="3" class="product-col">
+                    <ion-text class="card-text product-price">R$ {{item.valorProd | number:'1.2-2'}}</ion-text>
+                  </ion-col>
+                  <ion-col size="3" class="product-col">
+                    <ion-text class="card-text product-subtotal">R$ {{ (item.valorProd * item.quantity) | number:'1.2-2' }}</ion-text>
+                  </ion-col>
+                </ion-row>
               </ion-row>
               <ion-row class="card ">
                 <ion-text class="card-text card-total">
